@@ -731,4 +731,54 @@ function Track() {
     }
   };
 
-  return
+  return(
+  <main className="inner">
+    <small className="eyebrow">APPLICATION TRACKING</small>
+
+    <h1>
+      விண்ணப்ப நிலை
+      <label>Track Your Application</label>
+    </h1>
+
+    <p>
+      பதிவு செய்த அதே விவரங்களை உள்ளிடுங்கள் / Enter the exact registration details.
+    </p>
+
+    <form onSubmit={go}>
+      <div className="fields">
+        {[
+          ["பெயர் / Name", "name"],
+          ["வயது / Age", "age"],
+          ["ஊர் / Location", "location"],
+          ["விண்ணப்ப எண் / Application ID", "id"]
+        ].map(([l, k]) => (
+          <label key={k}>
+            {l} *
+            <input
+              required
+              value={d[k]}
+              onChange={e =>
+                U({ ...d, [k]: e.target.value })
+              }
+            />
+          </label>
+        ))}
+      </div>
+
+      {err && <p className="error">{err}</p>}
+
+      <button className="gold submit">
+        நிலையைக் பார்க்க / CHECK STATUS
+      </button>
+    </form>
+
+    {res && (
+      <div className="appid">
+        APPLICATION STATUS
+        <b>{res.status}</b>
+        {res.public_note}
+      </div>
+    )}
+  </main>
+);
+}
