@@ -12,7 +12,7 @@ const cats = [
   {
     id: "careers",
     ta: "வேலைவாய்ப்புகள்",
-    en: "Careers",
+    en: "Join In – Backend Career Opportunities",
     icon: BriefcaseBusiness,
     desc: "வேலன் டிவி குழுவில் இணைந்து பணியாற்றுங்கள்",
     subs: [
@@ -26,7 +26,7 @@ const cats = [
   {
     id: "anchors",
     ta: "நிகழ்ச்சித் தொகுப்பாளர்கள்",
-    en: "Anchors",
+    en: "Anchor / Video Jockey Registration",
     icon: Mic2,
     desc: "உங்கள் பேச்சுத் திறமையை வெளிப்படுத்துங்கள்",
     subs: [
@@ -37,7 +37,7 @@ const cats = [
   {
     id: "acting",
     ta: "நடிப்பு மற்றும் ஆடிஷன்கள்",
-    en: "Acting & Auditions",
+    en: "Acting – Audition Registration",
     icon: Clapperboard,
     desc: "புதிய படைப்புகளில் நடிக்கும் வாய்ப்புகளுக்கான பதிவு",
     subs: []
@@ -334,8 +334,7 @@ export default function App() {
             <div className="project-grid">
               {projects.map((p, i) => (
                 <article className="project" key={p[0]}>
-                  <div className="temple">ॐ</div>
-                  <small>
+                          <small>
                     {i === 0 ? "CASTING OPEN" : "COMING SOON"}
                   </small>
                   <h3>{p[0]}</h3>
@@ -636,6 +635,7 @@ function ApplicationForm({
             <div className="fields">
               {field("விரும்பும் கதாபாத்திரங்கள் / Preferred Roles", "purpose")}
               {field("நடிப்பு அனுபவ விவரம் / Acting Experience", "experience", false)}
+              {field("கூடுதல் தகவல் / Additional Information", "details", false)}
             </div>
           </>
         )}
@@ -646,6 +646,7 @@ function ApplicationForm({
             <div className="fields">
               {field("அனுபவம் / Years of Experience", "experience", false)}
               {field("கோவில் / நிறுவனம் / Temple or Organisation", "purpose", false)}
+              {field("கூடுதல் தகவல் / Additional Information", "details", false)}
             </div>
           </>
         )}
@@ -657,10 +658,12 @@ function ApplicationForm({
               {field("நிறுவனம் / பிராண்ட் / Business or Brand", "purpose")}
               {field("இலக்கு நகரம் / Target City", "target")}
               {field("மாதாந்திர பட்ஜெட் / Monthly Budget", "budget")}
+              {field("கூடுதல் தகவல் / Additional Information", "details", false)}
             </div>
           </>
         )}
 
+        {["careers","anchors","freelancers"].includes(cat.id) && (<> <h3>02 — கூடுதல் விவரங்கள் / Additional Details</h3><div className="fields">{field("அனுபவம் / Experience", "experience", false)}{field("கூடுதல் தகவல் / Additional Information", "details", false)}</div></>)}
         <h3>03 — புகைப்படங்கள் மற்றும் கோப்புகள் / Photos & Files</h3>
 
         <label className="upload">
@@ -737,7 +740,8 @@ function Track() {
       {
         p_name: d.name,
         p_age: +d.age,
-        p_location: d.id
+        p_location: d.location,
+        p_application_id: d.id
       }
     );
 
