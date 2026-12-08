@@ -119,3 +119,39 @@ body,.vf-site,.admin-screen{font-family:var(--vf-font-body)}
 .fg-hero h1.fg-gold-emboss{max-width:1100px;line-height:1.65;padding:0 0 12px}
 .fg-lockup-grid h2.fg-gold-emboss em{-webkit-text-fill-color:transparent}
 @media(max-width:760px){.fg-gold-emboss{filter:drop-shadow(0 1px 0 #fff0b0) drop-shadow(0 2px 0 #9b7028) drop-shadow(0 4px 5px #000b)}}
+
+/* VELAN TV — premium devotional media identity */
+:root{--vf-bg:#080604;--vf-panel:#170c09;--vf-gold:#d6b36b;--vf-gold-light:#fff0bb;--vf-ivory:#f8f0df}
+.vf-site{background:#080604;color:var(--vf-ivory)}.vf-topline{background:#16090b;color:#d1b77e;border-color:#694a2b}.vf-header{background:rgba(12,7,6,.95);border-color:#80602d}.vf-brandcopy small{color:#d3b77e}
+.vf-monogram{border-color:#d6b36b;color:#f2d58d;box-shadow:inset 0 0 14px #d6b36b20,0 0 18px #d6b36b18}
+.vf-header-cta,.vf-btn-primary{background:linear-gradient(135deg,#f4d98f,#bd8734 48%,#f7e3a8);border:1px solid #f5dfa0;color:#241409;box-shadow:0 7px 25px #d6a94b20}
+.vf-hero.vf-devotional-hero{min-height:760px;padding-top:110px;background:radial-gradient(ellipse at 78% 48%,#8d311e42,transparent 34%),radial-gradient(ellipse at 55% 105%,#b57a2c24,transparent 45%),linear-gradient(115deg,#090605 0%,#1b0b0b 48%,#100906 100%);border-bottom:1px solid #b78b43}
+.vf-devotional-hero:before{opacity:.2;background-image:linear-gradient(90deg,transparent 49.7%,#d6b36b 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#d6b36b 50%,transparent 50.3%);background-size:90px 90px;mask-image:radial-gradient(ellipse at 75% 50%,black,transparent 65%)}
+.vf-devotional-hero:after{width:min(56vw,690px);right:-12%;top:10%;border-color:#e2bd6b55;box-shadow:0 0 0 22px #d6b36b0d,0 0 0 70px #d6b36b0a,0 0 0 125px #d6b36b08,0 0 110px #d6b36b24}
+.vf-devotional-hero .vf-title-lockup{color:#f7e8c4;text-shadow:0 3px 0 #744619,0 7px 15px #000;letter-spacing:-5px}.vf-devotional-hero .vf-title-lockup i{color:#f0cf7d;text-shadow:0 2px 0 #704719,0 5px 12px #000}
+.vf-devotional-title{font-family:var(--vf-font-display)!important;color:#fff0d0!important;text-shadow:0 2px 0 #7b4d22,0 5px 0 #4c2c16,0 12px 25px #000!important;line-height:1.75!important;font-size:clamp(34px,4.7vw,62px)!important}
+.vf-devotional-title em{font-style:normal;background:linear-gradient(180deg,#fff2c3,#e4bd67 45%,#a96a25);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #5a3518) drop-shadow(0 8px 12px #000)}
+.vf-hero-temple-art{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.92}
+.vf-temple-halo{position:absolute;right:13%;top:15%;width:min(36vw,440px);aspect-ratio:1;border:1px solid #f0cf7d65;border-radius:50%;box-shadow:0 0 0 18px #d6b36b0b,0 0 0 50px #d6b36b0a,0 0 80px #c88d3a22,inset 0 0 60px #c88d3a18}
+.vf-temple-gopuram{position:absolute;right:20%;bottom:0;width:190px;height:440px;clip-path:polygon(50% 0,62% 12%,70% 23%,78% 36%,88% 50%,100% 100%,0 100%,12% 50%,22% 36%,30% 23%,38% 12%);background:linear-gradient(90deg,#170b08,#75401d 22%,#d4a44c 48%,#67371b 72%,#140906);filter:drop-shadow(0 0 35px #d6a04a35);opacity:.55}
+.vf-temple-gopuram:before{content:"";position:absolute;inset:9% 15% 0;border:1px solid #f5d88b99;background:repeating-linear-gradient(0deg,transparent 0 32px,#f3d38a55 33px 35px),repeating-linear-gradient(90deg,transparent 0 28px,#f3d38a44 29px 31px)}
+.vf-temple-gopuram i{position:absolute;left:25%;width:50%;height:22px;border:1px solid #f0d08b;background:linear-gradient(90deg,#48210f,#d4a64f,#48210f);border-radius:50%;top:17%}
+.vf-temple-gopuram i:nth-child(2){top:34%;left:18%;width:64%}.vf-temple-gopuram i:nth-child(3){top:52%;left:11%;width:78%}.vf-temple-gopuram i:nth-child(4){top:70%;left:5%;width:90%}.vf-temple-gopuram b{position:absolute;left:40%;bottom:0;width:20%;height:23%;background:#120806;border:1px solid #e7c77c}
+.vf-temple-pillars{position:absolute;right:8%;bottom:0;width:40%;height:18%;border-top:2px solid #d2a85c;background:repeating-linear-gradient(90deg,transparent 0 34px,#c99b4b55 35px 40px),linear-gradient(0deg,#100705,#7e4b20aa);opacity:.45;mask-image:linear-gradient(0deg,black,transparent)}
+.vf-devotional-hero .vf-side-quote{color:#f8e7c4;text-shadow:0 3px 15px #000}.vf-devotional-hero .vf-side-quote strong{color:#e8c678}
+.vf-showcase{display:grid;grid-template-columns:1.05fr .95fr;min-height:460px;background:linear-gradient(110deg,#1a090b,#0c0806);border-top:1px solid #8c602d;border-bottom:1px solid #8c602d}
+.vf-showcase-visual{position:relative;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#8d311f66,transparent 43%),linear-gradient(145deg,#260d12,#0a0706)}
+.vf-showcase-visual:before,.vf-showcase-visual:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #d6b36b55;border-radius:50%;box-shadow:0 0 0 20px #d6b36b0b,0 0 0 55px #d6b36b08}.vf-showcase-visual:after{width:420px;height:420px}
+.vf-showcase-om{position:absolute;top:10%;font:700 clamp(80px,13vw,160px)/1 var(--vf-font-display);color:#e9c87524}
+.vf-showcase-kicker,.vf-showcase-visual small{z-index:1;color:#e1c37b;font:700 9px var(--vf-font-latin);letter-spacing:3px}
+.vf-showcase-visual strong{z-index:1;margin:20px 0;text-align:center;font:700 clamp(46px,6vw,78px)/1.45 var(--vf-font-display);background:linear-gradient(180deg,#fff1bf,#d9ae5d 50%,#87521e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #45240f) drop-shadow(0 10px 14px #000)}
+.vf-showcase-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(35px,7vw,100px)}
+.vf-showcase-copy h2{font:700 clamp(34px,4.5vw,58px)/1.6 var(--vf-font-display);margin:25px 0;color:#f5e6c8}.vf-showcase-copy h2 em{font-style:normal;color:#d7b365;text-shadow:0 2px 0 #633d1b,0 6px 12px #000}
+.vf-showcase-copy p{max-width:490px;color:#c9bda8;font-size:16px;line-height:2.1;margin:0 0 28px}
+.vf-intro,.vf-opportunities,.vf-process{background:linear-gradient(180deg,#0b0706,#100807)}
+.vf-op-card{background:linear-gradient(145deg,#21100d,#100a08 65%,#1a0e09);border:1px solid #8b602e;box-shadow:inset 0 1px #f5d58a12,0 16px 40px #0005}.vf-op-card:hover{border-color:#e4c477;box-shadow:0 20px 55px #0008,0 0 25px #d6b36b17}
+.vf-op-card h3{color:#f6e8ca}.vf-op-link{color:#e2c276}.vf-sub-list{border-color:#8b602e}.vf-sub-list button{border-color:#6d4b2b}.vf-sub-list button:hover{background:#24100d}
+.vf-footer{background:linear-gradient(140deg,#16090a,#080604);border-top:1px solid #a67a3e}.vf-footer:before{background:linear-gradient(90deg,transparent,#e4c477,transparent)}
+.vf-form-shell form{background:linear-gradient(145deg,#1b100c,#0b0806);border-color:#8b602e}.vf-form-shell form h3{color:#e5c77c}
+@media(max-width:900px){.vf-showcase{grid-template-columns:1fr}.vf-showcase-visual{min-height:340px}.vf-temple-gopuram{right:10%;opacity:.35}.vf-temple-halo{right:3%;top:22%}}
+@media(max-width:650px){.vf-hero.vf-devotional-hero{padding-top:58px;min-height:690px}.vf-devotional-title{font-size:34px!important}.vf-temple-gopuram{right:-2%;width:130px;height:300px;opacity:.25}.vf-temple-halo{right:-12%;top:32%;width:72vw}.vf-devotional-hero .vf-hero-copy{position:relative;z-index:2}.vf-showcase-visual{min-height:300px}.vf-showcase-copy{padding:45px 24px}.vf-showcase-copy p{font-size:14px}}
