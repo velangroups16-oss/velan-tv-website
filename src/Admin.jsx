@@ -1,22 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { db, configured } from "./supabase";
 import {
-  LogIn,
-  LogOut,
-  RefreshCw,
-  Search,
-  ShieldCheck,
-  FileText,
-  Image,
-  Layers,
-  Settings,
-  Users,
-  Save,
-  Plus,
-  X,
-  ExternalLink,
-  KeyRound,
-  Mail
+  LogIn, LogOut, RefreshCw, Search, ShieldCheck, FileText, Image,
+  Layers, Settings, Users, Plus, X, ExternalLink, KeyRound, Mail,
+  Save, Trash2, Edit3
 } from "lucide-react";
 
 const TABLES = [
@@ -25,18 +12,6 @@ const TABLES = [
   { id: "velan_site_pages", label: "பக்கங்கள்", icon: FileText },
   { id: "velan_site_media", label: "புகைப்படங்கள் / வீடியோக்கள்", icon: Image },
   { id: "velan_site_settings", label: "Website Settings", icon: Settings }
-];
-
-const STATUSES = [
-  "received",
-  "processing",
-  "waiting",
-  "shortlisted",
-  "online_audition",
-  "live_audition",
-  "selected",
-  "rejected",
-  "on_hold"
 ];
 
 const STATUS_LABELS = {
@@ -51,40 +26,30 @@ const STATUS_LABELS = {
   on_hold: "On Hold"
 };
 
+const STATUSES = Object.keys(STATUS_LABELS);
+
 export default function Admin() {
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(true);
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-
+  const [notice, setNotice] = useState("");
   const [tab, setTab] = useState("applications");
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
-
   const [selected, setSelected] = useState(null);
-  const [jsonText, setJsonText] = useState("");
+  const [jsonText, setJsonText] = useState("{}");
   const [creating, setCreating] = useState(false);
-
-  // Password recovery states
-  const [recoveryMode, setRecoveryMode] = useState(
-    window.location.hash.includes("type=recovery") ||
-    new URLSearchParams(window.location.search).get("type") === "recovery"
-  );
-
   const [forgotMode, setForgotMode] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [resetMessage, setResetMessage] = useState("");
-
-  const [recoveryEmailSent, setRecoveryEmailSent] = useState(false);
 
   const verifyAdmin = async (user) => {
-    if (!user) {
+    if (!user || !db) {
       setSession(null);
       return false;
     }
@@ -98,7 +63,10 @@ export default function Admin() {
     if (checkError || !data) {
       await db.auth.signOut();
       setSession(null);
-      setError("இந்தக் கணக்கிற்கு Admin அனுமதி இல்லை.");
+      setError(
+        checkError?.message ||
+        "இந்தக் கணக்கிற்கு Admin அனுமதி இல்லை."
+      );
       return false;
     }
 
@@ -107,11 +75,10 @@ export default function Admin() {
     return true;
   };
 
-  // Authentication and recovery session handling
   useEffect(() => {
-    if (!configured) {
-      setChecking(false);
+    if (!configured || !db) {
       setError("Supabase இணைப்பு அமைக்கப்படவில்லை.");
+      setChecking(false);
       return;
     }
 
@@ -126,30 +93,24 @@ export default function Admin() {
     }
 
     const { data: listener } = db.auth.onAuthStateChange(
-      async (event, nextSession) => {
+      (event, nextSession) => {
         if (!alive) return;
 
         if (event === "PASSWORD_RECOVERY") {
           setRecoveryMode(true);
           setForgotMode(false);
+          setSession(null);
           setChecking(false);
+        } else if (event === "SIGNED_OUT") {
           setSession(null);
-          setError("");
-          return;
-        }
-
-        if (event === "SIGNED_OUT") {
-          setSession(null);
-          return;
-        }
-
-        if (
+        } else if (
           event === "SIGNED_IN" &&
-          !recoveryMode &&
           !isRecovery &&
           nextSession?.user
         ) {
-          await verifyAdmin(nextSession.user);
+          setTimeout(() => {
+            if (alive) verifyAdmin(nextSession.user);
+          }, 0);
         }
       }
     );
@@ -179,25 +140,30 @@ export default function Admin() {
   }, []);
 
   const loadRows = async () => {
-    if (!session) return;
+    if (!session || !db) return;
 
     setLoading(true);
     setError("");
 
-    const table = tab;
+    let request = db.from(tab).select("*").limit(250);
 
-    let request = db.from(table).select("*").limit(250);
+    if (tab === "applications") {
+      request = request.order("created_at", {
+        ascending: false
+      });
+    }
 
-    if (table === "applications") {
-      request = request.order("created_at", { ascending: false });
-    } else if (table === "velan_site_media") {
-      request = request.order("sort_order", { ascending: true });
+    if (tab === "velan_site_media") {
+      request = request.order("sort_order", {
+        ascending: true
+      });
     }
 
     const { data, error: loadError } = await request;
 
     if (loadError) {
-      setError(`${table}: ${loadError.message}`);
+      setRows([]);
+      setError(`${tab}: ${loadError.message}`);
     } else {
       setRows(data || []);
     }
@@ -219,12 +185,14 @@ export default function Admin() {
     );
   }, [rows, query]);
 
-  // Admin login
-  const login = async (e) => {
-    e.preventDefault();
+  const login = async (event) => {
+    event.preventDefault();
+
+    if (!db) return;
 
     setBusy(true);
     setError("");
+    setNotice("");
 
     const { data, error: loginError } =
       await db.auth.signInWithPassword({
@@ -233,7 +201,9 @@ export default function Admin() {
       });
 
     if (loginError) {
-      setError("Login விவரங்கள் சரியில்லை. மீண்டும் சரிபார்க்கவும்.");
+      setError(
+        "Login விவரங்கள் சரியில்லை. மீண்டும் சரிபார்க்கவும்."
+      );
     } else {
       await verifyAdmin(data.user);
     }
@@ -241,61 +211,54 @@ export default function Admin() {
     setBusy(false);
   };
 
-  // Send password recovery email
-  const sendPasswordReset = async (e) => {
-    e.preventDefault();
+  const sendPasswordReset = async (event) => {
+    event.preventDefault();
+
+    if (!db) return;
 
     setBusy(true);
     setError("");
-    setResetMessage("");
+    setNotice("");
 
-    if (!email.trim()) {
-      setError("உங்கள் Admin Email ID-ஐ உள்ளிடவும்.");
-      setBusy(false);
-      return;
-    }
-
-    const redirectUrl = `${window.location.origin}/admin`;
-
-    const { error: recoveryError } =
+    const { error: resetError } =
       await db.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: redirectUrl
+        redirectTo: `${window.location.origin}/admin`
       });
 
-    if (recoveryError) {
-      setError(recoveryError.message);
+    if (resetError) {
+      setError(resetError.message);
     } else {
-      setRecoveryEmailSent(true);
-      setResetMessage(
-        "Password Reset Link உங்கள் Email-க்கு அனுப்பப்பட்டுள்ளது. Email Inbox-ஐ சரிபார்க்கவும்."
+      setNotice(
+        "Password Reset Link உங்கள் Email-க்கு அனுப்பப்பட்டுள்ளது."
       );
     }
 
     setBusy(false);
   };
 
-  // Update new password
-  const updatePassword = async (e) => {
-    e.preventDefault();
-
-    setError("");
-    setResetMessage("");
+  const updatePassword = async (event) => {
+    event.preventDefault();
 
     if (newPassword.length < 8) {
-      setError("புதிய Password குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்.");
-      return;
+      return setError(
+        "Password குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்."
+      );
     }
 
     if (newPassword !== confirmPassword) {
-      setError("இரண்டு Password-களும் பொருந்தவில்லை.");
-      return;
+      return setError(
+        "இரண்டு Password-களும் பொருந்தவில்லை."
+      );
     }
 
     setBusy(true);
+    setError("");
+    setNotice("");
 
-    const { error: updateError } = await db.auth.updateUser({
-      password: newPassword
-    });
+    const { error: updateError } =
+      await db.auth.updateUser({
+        password: newPassword
+      });
 
     if (updateError) {
       setError(updateError.message);
@@ -309,14 +272,11 @@ export default function Admin() {
       );
 
       setRecoveryMode(false);
-      setForgotMode(false);
-
       setNewPassword("");
       setConfirmPassword("");
-      setPassword("");
 
-      setResetMessage(
-        "Password வெற்றிகரமாக மாற்றப்பட்டது. இப்போது Admin Login செய்யலாம்."
+      setNotice(
+        "Password மாற்றப்பட்டது. Admin Login செய்யலாம்."
       );
     }
 
@@ -350,14 +310,15 @@ export default function Admin() {
       setError(saveError.message);
     } else {
       setRows(old =>
-        old.map(r =>
-          r.application_id === selected.application_id
-            ? { ...r, ...selected }
-            : r
+        old.map(row =>
+          row.application_id === selected.application_id
+            ? { ...row, ...selected }
+            : row
         )
       );
 
       setSelected(null);
+      setNotice("விண்ணப்ப விவரம் புதுப்பிக்கப்பட்டது.");
     }
 
     setBusy(false);
@@ -376,26 +337,34 @@ export default function Admin() {
       value = JSON.parse(jsonText);
     } catch {
       setError(
-        "JSON வடிவம் சரியில்லை. கமா / quotation marks சரிபார்க்கவும்."
+        "JSON வடிவம் சரியில்லை. மீண்டும் சரிபார்க்கவும்."
       );
+      return;
+    }
+
+    if (
+      !value ||
+      typeof value !== "object" ||
+      Array.isArray(value)
+    ) {
+      setError("ஒரு JSON object மட்டும் உள்ளிடவும்.");
       return;
     }
 
     setBusy(true);
     setError("");
 
-    const table = tab;
     let result;
 
     if (creating) {
       result = await db
-        .from(table)
+        .from(tab)
         .insert(value)
         .select()
         .single();
     } else {
       const key =
-        table === "velan_site_settings" ? "key" : "id";
+        tab === "velan_site_settings" ? "key" : "id";
 
       if (value[key] == null) {
         setError(`இந்தப் பதிவில் ${key} இல்லை.`);
@@ -404,7 +373,7 @@ export default function Admin() {
       }
 
       result = await db
-        .from(table)
+        .from(tab)
         .update(value)
         .eq(key, value[key])
         .select()
@@ -415,6 +384,8 @@ export default function Admin() {
       setError(result.error.message);
     } else {
       setSelected(null);
+      setCreating(false);
+      setNotice("பதிவு சேமிக்கப்பட்டது.");
       await loadRows();
     }
 
@@ -422,7 +393,11 @@ export default function Admin() {
   };
 
   const deleteJson = async (row) => {
-    if (!window.confirm("இந்தப் பதிவை நிரந்தரமாக நீக்க வேண்டுமா?")) {
+    if (
+      !window.confirm(
+        "இந்தப் பதிவை நிரந்தரமாக நீக்க வேண்டுமா?"
+      )
+    ) {
       return;
     }
 
@@ -437,16 +412,16 @@ export default function Admin() {
     if (deleteError) {
       setError(deleteError.message);
     } else {
+      setNotice("பதிவு நீக்கப்பட்டது.");
       await loadRows();
     }
   };
 
-  // Loading screen
   if (checking) {
     return (
       <div className="admin-screen">
         <div className="admin-loading">
-          VELAN TV ADMIN
+          VELAN ADMIN
           <br />
           சரிபார்க்கப்படுகிறது...
         </div>
@@ -454,7 +429,6 @@ export default function Admin() {
     );
   }
 
-  // Password recovery page
   if (recoveryMode) {
     return (
       <div className="admin-screen">
@@ -469,7 +443,7 @@ export default function Admin() {
           </small>
 
           <h1>
-            VELAN TV <em>ADMIN</em>
+            VELAN <em>ADMIN</em>
           </h1>
 
           <p>புதிய Password அமைக்கவும்</p>
@@ -479,8 +453,8 @@ export default function Admin() {
             <input
               type="password"
               autoComplete="new-password"
-              required
               minLength={8}
+              required
               value={newPassword}
               onChange={e => setNewPassword(e.target.value)}
             />
@@ -491,8 +465,8 @@ export default function Admin() {
             <input
               type="password"
               autoComplete="new-password"
-              required
               minLength={8}
+              required
               value={confirmPassword}
               onChange={e =>
                 setConfirmPassword(e.target.value)
@@ -504,10 +478,8 @@ export default function Admin() {
             <div className="admin-error">{error}</div>
           )}
 
-          {resetMessage && (
-            <div className="admin-success">
-              {resetMessage}
-            </div>
+          {notice && (
+            <div className="admin-success">{notice}</div>
           )}
 
           <button
@@ -521,89 +493,22 @@ export default function Admin() {
           </button>
 
           <a className="admin-backlink" href="/admin">
-            ← Admin Login-க்குச் செல்ல
+            ← Admin Login
           </a>
         </form>
       </div>
     );
   }
 
-  // Forgot password page
-  if (!session && forgotMode) {
+  if (!session) {
     return (
       <div className="admin-screen">
         <form
           className="admin-login"
-          onSubmit={sendPasswordReset}
+          onSubmit={
+            forgotMode ? sendPasswordReset : login
+          }
         >
-          <div className="admin-mark">V</div>
-
-          <small className="admin-kicker">
-            PASSWORD RECOVERY
-          </small>
-
-          <h1>
-            VELAN TV <em>ADMIN</em>
-          </h1>
-
-          <p>உங்கள் Admin Email ID-ஐ உள்ளிடவும்.</p>
-
-          <label>
-            Email ID
-            <input
-              type="email"
-              autoComplete="username"
-              required
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-            />
-          </label>
-
-          {error && (
-            <div className="admin-error">{error}</div>
-          )}
-
-          {resetMessage && (
-            <div className="admin-success">
-              {resetMessage}
-            </div>
-          )}
-
-          <button
-            className="admin-primary"
-            disabled={busy || recoveryEmailSent}
-          >
-            <Mail size={17} />
-            {busy
-              ? "அனுப்பப்படுகிறது..."
-              : recoveryEmailSent
-              ? "EMAIL அனுப்பப்பட்டது"
-              : "SEND RESET LINK"}
-          </button>
-
-          <a
-            href="/admin"
-            className="admin-backlink"
-            onClick={e => {
-              e.preventDefault();
-              setForgotMode(false);
-              setError("");
-              setResetMessage("");
-              setRecoveryEmailSent(false);
-            }}
-          >
-            ← Login-க்குத் திரும்ப
-          </a>
-        </form>
-      </div>
-    );
-  }
-
-  // Admin login page
-  if (!session) {
-    return (
-      <div className="admin-screen">
-        <form className="admin-login" onSubmit={login}>
           <div className="admin-mark">V</div>
 
           <small className="admin-kicker">
@@ -611,10 +516,14 @@ export default function Admin() {
           </small>
 
           <h1>
-            VELAN TV <em>ADMIN</em>
+            VELAN <em>ADMIN</em>
           </h1>
 
-          <p>நிர்வாகி கணக்கில் உள்நுழையவும்</p>
+          <p>
+            {forgotMode
+              ? "Admin Email ID-ஐ உள்ளிடவும்."
+              : "நிர்வாகி கணக்கில் உள்நுழையவும்"}
+          </p>
 
           <label>
             Email ID
@@ -627,25 +536,25 @@ export default function Admin() {
             />
           </label>
 
-          <label>
-            Password
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-            />
-          </label>
+          {!forgotMode && (
+            <label>
+              Password
+              <input
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+              />
+            </label>
+          )}
 
           {error && (
             <div className="admin-error">{error}</div>
           )}
 
-          {resetMessage && (
-            <div className="admin-success">
-              {resetMessage}
-            </div>
+          {notice && (
+            <div className="admin-success">{notice}</div>
           )}
 
           <button
@@ -653,20 +562,30 @@ export default function Admin() {
             disabled={busy}
           >
             <LogIn size={17} />
-            {busy ? "உள்நுழைகிறது..." : "ADMIN LOGIN"}
+            {busy
+              ? "செயல்படுகிறது..."
+              : forgotMode
+                ? "SEND RESET LINK"
+                : "ADMIN LOGIN"}
           </button>
 
           <button
             type="button"
             className="admin-forgot-link"
             onClick={() => {
-              setForgotMode(true);
+              setForgotMode(v => !v);
               setError("");
-              setResetMessage("");
+              setNotice("");
             }}
           >
-            <KeyRound size={14} />
-            Forgot Password?
+            {forgotMode
+              ? "← Login-க்குத் திரும்ப"
+              : (
+                <>
+                  <KeyRound size={14} />
+                  Forgot Password?
+                </>
+              )}
           </button>
 
           <div className="admin-secure">
@@ -682,18 +601,15 @@ export default function Admin() {
     );
   }
 
-  // Admin dashboard
   return (
     <div className="admin-screen admin-dashboard">
       <header className="admin-top">
-        <div>
-          <div className="admin-brand">
-            <span>V</span>
+        <div className="admin-brand">
+          <span>V</span>
 
-            <div>
-              <b>VELAN TV</b>
-              <small>ADMIN CONTROL PANEL</small>
-            </div>
+          <div>
+            <b>VELAN</b>
+            <small>ADMIN CONTROL PANEL</small>
           </div>
         </div>
 
@@ -711,22 +627,34 @@ export default function Admin() {
         <aside className="admin-sidebar">
           <small>MANAGEMENT</small>
 
-          {TABLES.map(t => (
-            <button
-              key={t.id}
-              className={tab === t.id ? "active" : ""}
-              onClick={() => {
-                setTab(t.id);
-                setQuery("");
-                setSelected(null);
-              }}
-            >
-              <t.icon size={17} />
-              {t.label}
-            </button>
-          ))}
+          {TABLES.map(item => {
+            const Icon = item.icon;
 
-          <a href="/" target="_blank" rel="noreferrer">
+            return (
+              <button
+                key={item.id}
+                className={
+                  tab === item.id ? "active" : ""
+                }
+                onClick={() => {
+                  setTab(item.id);
+                  setQuery("");
+                  setSelected(null);
+                  setError("");
+                  setNotice("");
+                }}
+              >
+                <Icon size={17} />
+                {item.label}
+              </button>
+            );
+          })}
+
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+          >
             <ExternalLink size={16} />
             Website பார்க்க
           </a>
@@ -735,14 +663,17 @@ export default function Admin() {
         <main className="admin-main">
           <div className="admin-page-heading">
             <div>
-              <small>VELAN TV / ADMIN</small>
+              <small>VELAN / ADMIN</small>
 
               <h1>
-                {TABLES.find(t => t.id === tab)?.label}
+                {TABLES.find(
+                  item => item.id === tab
+                )?.label}
               </h1>
 
               <p>
-                Website நிர்வாகம் மற்றும் உள்ளடக்கக் கட்டுப்பாடு
+                Website நிர்வாகம் மற்றும்
+                உள்ளடக்கக் கட்டுப்பாடு
               </p>
             </div>
 
@@ -758,10 +689,15 @@ export default function Admin() {
           {error && (
             <div className="admin-error admin-error-wide">
               {error}
-
               <button onClick={() => setError("")}>
                 <X size={15} />
               </button>
+            </div>
+          )}
+
+          {notice && (
+            <div className="admin-success">
+              {notice}
             </div>
           )}
 
@@ -783,6 +719,7 @@ export default function Admin() {
                   setSelected({});
                   setJsonText("{}");
                   setCreating(true);
+                  setError("");
                 }}
               >
                 <Plus size={17} />
@@ -811,13 +748,15 @@ export default function Admin() {
                     <span
                       className={`admin-status status-${row.status}`}
                     >
-                      {STATUS_LABELS[row.status] || row.status}
+                      {STATUS_LABELS[row.status] ||
+                        row.status}
                     </span>
                   </div>
 
                   <div className="admin-app-meta">
                     <span>
-                      {row.category} / {row.subcategory || "-"}
+                      {row.category} /{" "}
+                      {row.subcategory || "-"}
                     </span>
 
                     <span>{row.age} வயது</span>
@@ -832,19 +771,278 @@ export default function Admin() {
                   <div className="admin-app-foot">
                     <small>
                       {row.created_at
-                        ? new Date(row.created_at).toLocaleString("ta-IN")
+                        ? new Date(
+                            row.created_at
+                          ).toLocaleString("ta-IN")
                         : ""}
                       {" · "}
-                      {row.photo_count || 0} புகைப்படங்கள்
+                      {row.photo_count || 0}
+                      {" புகைப்படங்கள்"}
                     </small>
 
                     <button
-                      onClick={() => setSelected({ ...row })}
+                      onClick={() =>
+                        setSelected({ ...row })
+                      }
                     >
-                      விவரங்கள் / Update <span>→</span>
+                      விவரங்கள் / Update
+                      <span>→</span>
                     </button>
                   </div>
                 </article>
               ))}
 
-    
+              {!filtered.length && (
+                <div className="admin-empty">
+                  விண்ணப்பங்கள் எதுவும் இல்லை.
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="admin-data-list">
+              {filtered.map((row, index) => (
+                <article
+                  className="admin-data-card"
+                  key={row.id ?? row.key ?? index}
+                >
+                  <div>
+                    <b>
+                      {row.title ||
+                        row.name ||
+                        row.label ||
+                        row.key ||
+                        `பதிவு ${index + 1}`}
+                    </b>
+
+                    <small>
+                      {row.slug ||
+                        row.type ||
+                        row.value ||
+                        ""}
+                    </small>
+                  </div>
+
+                  <div className="admin-card-actions">
+                    <button onClick={() => openJson(row)}>
+                      <Edit3 size={15} />
+                      Edit
+                    </button>
+
+                    <button
+                      onClick={() => deleteJson(row)}
+                    >
+                      <Trash2 size={15} />
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              ))}
+
+              {!filtered.length && (
+                <div className="admin-empty">
+                  பதிவுகள் எதுவும் இல்லை.
+                </div>
+              )}
+            </div>
+          )}
+        </main>
+      </div>
+
+      {selected && tab === "applications" && (
+        <div
+          className="admin-modal-backdrop"
+          onClick={() => setSelected(null)}
+        >
+          <section
+            className="admin-modal"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="admin-modal-head">
+              <div>
+                <small>{selected.application_id}</small>
+                <h2>விண்ணப்ப விவரங்கள்</h2>
+              </div>
+
+              <button
+                onClick={() => setSelected(null)}
+              >
+                <X />
+              </button>
+            </div>
+
+            <div className="admin-detail-grid">
+              {[
+                "full_name",
+                "age",
+                "location",
+                "phone",
+                "email",
+                "category",
+                "subcategory",
+                "project_title"
+              ].map(key =>
+                selected[key] != null && (
+                  <div key={key}>
+                    <small>
+                      {key.replaceAll("_", " ")}
+                    </small>
+
+                    <b>{String(selected[key])}</b>
+                  </div>
+                )
+              )}
+            </div>
+
+            <label>
+              Status
+
+              <select
+                value={selected.status || "received"}
+                onChange={e =>
+                  setSelected(old => ({
+                    ...old,
+                    status: e.target.value
+                  }))
+                }
+              >
+                {STATUSES.map(status => (
+                  <option
+                    key={status}
+                    value={status}
+                  >
+                    {STATUS_LABELS[status]}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="admin-checkbox">
+              <input
+                type="checkbox"
+                checked={!!selected.status_published}
+                onChange={e =>
+                  setSelected(old => ({
+                    ...old,
+                    status_published: e.target.checked
+                  }))
+                }
+              />
+
+              Applicant-க்கு Status காட்டவும்
+            </label>
+
+            <label>
+              Public Note
+
+              <textarea
+                rows={3}
+                value={selected.public_note || ""}
+                onChange={e =>
+                  setSelected(old => ({
+                    ...old,
+                    public_note: e.target.value
+                  }))
+                }
+              />
+            </label>
+
+            {error && (
+              <div className="admin-error">{error}</div>
+            )}
+
+            <div className="admin-modal-actions">
+              <button
+                onClick={() => setSelected(null)}
+              >
+                மூடு
+              </button>
+
+              <button
+                className="admin-primary"
+                disabled={busy}
+                onClick={saveApplication}
+              >
+                <Save size={16} />
+                {busy ? "சேமிக்கிறது..." : "Update"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {selected && tab !== "applications" && (
+        <div
+          className="admin-modal-backdrop"
+          onClick={() => {
+            setSelected(null);
+            setCreating(false);
+          }}
+        >
+          <section
+            className="admin-modal admin-json-modal"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="admin-modal-head">
+              <div>
+                <small>
+                  {creating
+                    ? "NEW RECORD"
+                    : "EDIT RECORD"}
+                </small>
+
+                <h2>
+                  {creating
+                    ? "புதிய பதிவு"
+                    : "பதிவைத் திருத்து"}
+                </h2>
+              </div>
+
+              <button
+                onClick={() => {
+                  setSelected(null);
+                  setCreating(false);
+                }}
+              >
+                <X />
+              </button>
+            </div>
+
+            <p>JSON வடிவில் பதிவைத் திருத்தவும்.</p>
+
+            <textarea
+              className="admin-json-editor"
+              rows={18}
+              spellCheck="false"
+              value={jsonText}
+              onChange={e => setJsonText(e.target.value)}
+            />
+
+            {error && (
+              <div className="admin-error">{error}</div>
+            )}
+
+            <div className="admin-modal-actions">
+              <button
+                onClick={() => {
+                  setSelected(null);
+                  setCreating(false);
+                }}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="admin-primary"
+                disabled={busy}
+                onClick={saveJson}
+              >
+                <Save size={16} />
+                {busy ? "சேமிக்கிறது..." : "Save"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
