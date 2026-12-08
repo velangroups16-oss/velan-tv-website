@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Admin from "./Admin.jsx";
+import FontPreview from "./FontPreview.jsx";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Mic2, Clapperboard, Flower2, Users, Megaphone, Phone, Send, CheckCircle2, ShieldCheck, ChevronRight, Facebook, Instagram, Youtube, Music2, Menu, X, MoveUpRight, Sparkles, CircleDot } from "lucide-react";
 import { configured, db } from "./supabase";
 
@@ -176,6 +177,7 @@ export default function App() {
   const back = () => { P("home"); C(null); S(""); J(""); D(""); window.scrollTo({top:0,behavior:"smooth"}); };
   const choose = c => { C(c); P("subs"); window.scrollTo({top:0,behavior:"smooth"}); };
   if (window.location.pathname.replace(/\/+$/, "") === "/admin") return <Admin />;
+  if (window.location.pathname.replace(/\/+$/, "") === "/font-preview") return <FontPreview />;
   const scrollJoin = () => document.getElementById("opportunities")?.scrollIntoView({behavior:"smooth"});
   return (
     <div className="vf-site">
