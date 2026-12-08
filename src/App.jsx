@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Admin from "./Admin.jsx";
 import {
   ArrowLeft, ArrowRight, BriefcaseBusiness, Mic2, Clapperboard,
   Flower2, Users, Megaphone, Phone, Send, Play, Camera, Upload,
@@ -188,6 +189,11 @@ export default function App() {
     J("");
     M("");
   };
+
+  // /admin route: show the protected Admin App instead of the public website.
+  if (window.location.pathname.replace(/\/+$/, "") === "/admin") {
+    return <Admin />;
+  }
 
   return (
     <div className="app">
@@ -719,8 +725,7 @@ function Track() {
       {
         p_name: d.name,
         p_age: +d.age,
-        p_location: d.location,
-        p_application_id: d.id
+        p_location: d.id
       }
     );
 
