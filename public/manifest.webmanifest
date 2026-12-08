@@ -1,0 +1,14 @@
+{
+  "name": "VELAN TV Admin",
+  "short_name": "VELAN ADMIN",
+  "description": "VELAN TV website administration",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10090d",
+  "theme_color": "#260b14",
+  "icons": [
+    { "src": "/admin-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
