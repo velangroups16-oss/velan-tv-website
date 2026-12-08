@@ -3,7 +3,8 @@ import Admin from "./Admin.jsx";
 import {
   ArrowLeft, ArrowRight, BriefcaseBusiness, Mic2, Clapperboard,
   Flower2, Users, Megaphone, Phone, Send, Play, Camera, Upload,
-  CheckCircle2, ShieldCheck, ChevronRight, Sparkles
+  CheckCircle2, ShieldCheck, ChevronRight, Sparkles,
+  Facebook, Instagram, Youtube, Music2
 } from "lucide-react";
 import { configured, db } from "./supabase";
 
@@ -405,9 +406,20 @@ export default function App() {
             WhatsApp: +91 88074 00167
           </a>
         </div>
-        <div>
-          <b>WEBSITE</b>
-          <a href="https://www.velantv.online">www.velantv.online</a>
+        <div className="social-links">
+          <b>FOLLOW VELAN TV</b>
+          <a href="https://www.facebook.com/share/1G4YVRyByD/" target="_blank" rel="noreferrer">
+            <Facebook size={16} /> Facebook
+          </a>
+          <a href="https://www.instagram.com/velan_tv1?lqvp=cXduN3I1dzZiNHJ5" target="_blank" rel="noreferrer">
+            <Instagram size={16} /> Instagram
+          </a>
+          <a href="https://youtube.com/@velantv167?si=tdJCTiUG2geP75nY" target="_blank" rel="noreferrer">
+            <Youtube size={16} /> YouTube
+          </a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
+            <Music2 size={16} /> tiktok.com
+          </a>
         </div>
       </footer>
 
