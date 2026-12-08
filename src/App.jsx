@@ -1,11 +1,6 @@
 import React, { useState } from "react";
 import Admin from "./Admin.jsx";
-import {
-  ArrowLeft, ArrowRight, BriefcaseBusiness, Mic2, Clapperboard,
-  Flower2, Users, Megaphone, Phone, Send, Play, Camera, Upload,
-  CheckCircle2, ShieldCheck, ChevronRight, Sparkles,
-  Facebook, Instagram, Youtube, Music2
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Mic2, Clapperboard, Flower2, Users, Megaphone, Phone, Send, CheckCircle2, ShieldCheck, ChevronRight, Facebook, Instagram, Youtube, Music2, Menu, X, MoveUpRight, Sparkles, CircleDot } from "lucide-react";
 import { configured, db } from "./supabase";
 
 const cats = [
@@ -98,11 +93,6 @@ const cats = [
   }
 ];
 
-const projects = [
-  ["ஆதி சக்தி அங்காளி", "Web Series"],
-  ["UNTITLED PROJECT 02", ""],
-  ["UNTITLED PROJECT 03", ""]
-];
 
 const prefixes = {
   careers: "CAR",
@@ -175,261 +165,106 @@ function compressPhoto(file) {
   });
 }
 
+
 export default function App() {
   const [page, P] = useState("home");
   const [cat, C] = useState(null);
   const [sub, S] = useState("");
   const [proj, J] = useState("");
-  const [msg, M] = useState("");
   const [done, D] = useState("");
-
-  const back = () => {
-    P("home");
-    C(null);
-    S("");
-    J("");
-    M("");
-  };
-
-  // /admin route: show the protected Admin App instead of the public website.
-  if (window.location.pathname.replace(/\/+$/, "") === "/admin") {
-    return <Admin />;
-  }
-
+  const [menuOpen, setMenuOpen] = useState(false);
+  const back = () => { P("home"); C(null); S(""); J(""); D(""); window.scrollTo({top:0,behavior:"smooth"}); };
+  const choose = c => { C(c); P("subs"); window.scrollTo({top:0,behavior:"smooth"}); };
+  if (window.location.pathname.replace(/\/+$/, "") === "/admin") return <Admin />;
+  const scrollJoin = () => document.getElementById("opportunities")?.scrollIntoView({behavior:"smooth"});
   return (
-    <div className="app">
-      <header>
-        <button className="brand" onClick={back}>
-          <span className="play">
-            <Play fill="currentColor" size={16} />
-          </span>
-          <span>
-            <b>VELAN TV</b>
-            <small>YOUR TALENT. YOUR FAMILY.</small>
-          </span>
+    <div className="vf-site">
+      <div className="vf-topline"><span>INDEPENDENT MEDIA • TAMIL CONTENT • CREATIVE COMMUNITY</span><span>CHENNAI · TAMIL NADU · WORLDWIDE</span></div>
+      <header className="vf-header">
+        <button className="vf-wordmark" onClick={back} aria-label="Velan TV home">
+          <span className="vf-monogram">V</span><span className="vf-brandcopy"><b>VELAN <i>TV</i></b><small>THE FAMILY NETWORK</small></span>
         </button>
-        <a href="tel:9345746068">
-          <Phone size={15} /> 93457 46068
-        </a>
+        <nav className={menuOpen ? "vf-nav is-open" : "vf-nav"}>
+          <button onClick={() => {back();setMenuOpen(false)}}>முகப்பு <small>HOME</small></button>
+          <button onClick={() => {scrollJoin();setMenuOpen(false)}}>வாய்ப்புகள் <small>OPPORTUNITIES</small></button>
+          <button onClick={() => {P("track");setMenuOpen(false);window.scrollTo({top:0,behavior:"smooth"})}}>விண்ணப்ப நிலை <small>TRACK</small></button>
+        </nav>
+        <button className="vf-header-cta" onClick={scrollJoin}>JOIN THE FAMILY <MoveUpRight size={15}/></button>
+        <button className="vf-menu" aria-label="Menu" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X/>:<Menu/>}</button>
       </header>
 
-      {page === "home" && (
-        <>
-          <section className="hero">
-            <div className="shade"></div>
-            <div className="hero-copy">
-              <div className="kicker">✦ VELAN TV PRESENTS ✦</div>
-              <div className="hero-logo">VELAN <i>TV</i></div>
-              <h1>
-                உங்கள் திறமைக்கு ஒரு மேடை.<br />
-                <em>உங்கள் கனவுகளுக்கு ஒரு குடும்பம்.</em>
-              </h1>
-              <p>
-                A Platform for Your Talent.
-                A Family for Your Dreams.
-              </p>
-              <button
-                className="gold"
-                onClick={() =>
-                  document.getElementById("join").scrollIntoView({
-                    behavior: "smooth"
-                  })
-                }
-              >
-                JOIN THE VELAN FAMILY <ArrowRight size={16} />
-              </button>
-              <button
-                className="outline"
-                onClick={() => P("track")}
-              >
-                விண்ணப்ப நிலை / Track Application
-              </button>
+      {page === "home" && <>
+        <main>
+          <section className="vf-hero">
+            <div className="vf-hero-grid">
+              <div className="vf-hero-copy">
+                <div className="vf-overline"><span></span> A PLACE TO BELONG. A SPACE TO GROW.</div>
+                <div className="vf-title-lockup"><span>VELAN</span><i>TV</i></div>
+                <h1>உங்கள் திறமைக்கு<br/><em>ஒரு புதிய மேடை.</em></h1>
+                <p className="vf-hero-desc">உங்கள் கனவுகளுக்கும் திறமைக்கும் வாய்ப்பளிக்கும் வேலன் குடும்பத்தில் இணையுங்கள்.</p>
+                <p className="vf-hero-en">Bring your talent. Find your people. Build something meaningful with VELAN TV.</p>
+                <div className="vf-hero-actions">
+                  <button className="vf-btn-primary" onClick={scrollJoin}>EXPLORE OPPORTUNITIES <ArrowRight size={16}/></button>
+                  <button className="vf-btn-text" onClick={()=>P("track")}>Track your application <MoveUpRight size={15}/></button>
+                </div>
+                <div className="vf-hero-meta"><span><b>01</b> CHOOSE YOUR PATH</span><span><b>02</b> SHARE YOUR STORY</span><span><b>03</b> JOIN THE FAMILY</span></div>
+              </div>
+              <aside className="vf-hero-side">
+                <div className="vf-side-index">EST. FOR THE NEXT GENERATION</div>
+                <div className="vf-side-rule"></div>
+                <div className="vf-side-quote">“ஒவ்வொரு திறமைக்கும்<br/><strong>ஒரு வாய்ப்பு தேவை.</strong>”</div>
+                <div className="vf-side-caption">YOUR NEXT CHAPTER<br/>STARTS WITH ONE STEP.</div>
+                <div className="vf-side-number">V<span>/</span>01</div>
+              </aside>
             </div>
-            <div className="hero-foot">
-              <span>வேலனுடன் இணைந்து வளருங்கள்!</span>
-              <span>CHENNAI • TAMIL NADU • WORLDWIDE</span>
+            <div className="vf-hero-bottom"><span>VELAN FAMILY REGISTRATION</span><span>OPEN FOR APPLICATIONS <i></i></span></div>
+          </section>
+
+          <section className="vf-intro">
+            <div className="vf-section-tag">01 / THE COMMUNITY</div>
+            <div className="vf-intro-content"><h2>திறமைகள்<br/><em>ஒன்றாகும் இடம்.</em></h2><div><p>வேலன் டிவி என்பது ஒரு ஊடகம் மட்டுமல்ல — பல்வேறு திறமைகள், அனுபவங்கள், கனவுகள் ஒன்றிணையும் குடும்பம்.</p><p className="vf-muted">Whether you work behind the camera, step in front of it, or have a story worth sharing — there is a place for you here.</p></div></div>
+          </section>
+
+          <section className="vf-opportunities" id="opportunities">
+            <div className="vf-section-head"><div><div className="vf-section-tag">02 / FIND YOUR PLACE</div><h2>உங்களுக்கான <em>வாய்ப்பு.</em></h2></div><p>Choose a category to discover the right way to be part of VELAN TV.</p></div>
+            <div className="vf-op-grid">
+              {cats.map((c,i)=>{const Icon=c.icon;return <button className="vf-op-card" key={c.id} onClick={()=>choose(c)}>
+                <div className="vf-op-top"><span>0{i+1} / 06</span><MoveUpRight size={18}/></div>
+                <div className="vf-op-icon"><Icon size={22}/></div>
+                <h3>{c.ta}</h3><div className="vf-op-en">{c.en}</div><p>{c.desc}</p>
+                <div className="vf-op-link">DISCOVER CATEGORY <ArrowRight size={14}/></div>
+              </button>})}
             </div>
           </section>
 
-          <section className="intro">
-            <Sparkles />
-            <div>
-              <b>உங்கள் திறமையை எங்களுடன் பகிருங்கள்</b>
-              <p>
-                Share your talent. Explore opportunities.
-                Become part of the Velan family.
-              </p>
-            </div>
+          <section className="vf-process">
+            <div className="vf-section-tag">03 / SIMPLE BY DESIGN</div>
+            <div className="vf-process-layout"><h2>உங்கள் பயணம்<br/><em>இங்கே தொடங்குகிறது.</em></h2><div className="vf-steps">
+              <div><b>01</b><span><strong>தேர்வு செய்யுங்கள்</strong><small>Choose the opportunity that fits you.</small></span></div>
+              <div><b>02</b><span><strong>விவரங்களைப் பகிருங்கள்</strong><small>Complete your application with the required details.</small></span></div>
+              <div><b>03</b><span><strong>விண்ணப்ப எண்ணைப் பெறுங்கள்</strong><small>Keep your application ID to track progress.</small></span></div>
+            </div></div>
           </section>
-
-          <section className="categories" id="join">
-            <div className="heading">
-              <small>FIND YOUR PLACE WITH US</small>
-              <h2>வேலன் குடும்பத்தில் <em>இணையுங்கள்</em></h2>
-              <p>
-                உங்களுக்கான பிரிவைத் தேர்ந்தெடுத்து விண்ணப்பத்தைப் பதிவு செய்யுங்கள்.
-              </p>
-            </div>
-
-            <div className="cards">
-              {cats.map((c, i) => (
-                <button
-                  className="card"
-                  key={c.id}
-                  onClick={() => {
-                    C(c);
-                    P("subs");
-                  }}
-                >
-                  <small className="num">0{i + 1}</small>
-                  <span className="ico">
-                    <c.icon size={24} />
-                  </span>
-                  <b>{c.ta}</b>
-                  <label>{c.en}</label>
-                  <p>{c.desc}</p>
-                  <strong>
-                    EXPLORE <ArrowRight size={14} />
-                  </strong>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="journey">
-            <div>
-              <small>YOUR JOURNEY STARTS HERE</small>
-              <h2>
-                ஒரு விண்ணப்பம்.
-                <em>புதிய வாய்ப்புகள்.</em>
-              </h2>
-            </div>
-            <p>
-              01 — பிரிவைத் தேர்வு செய்யுங்கள்<br />
-              02 — விவரங்களைப் பதிவு செய்யுங்கள்<br />
-              03 — விண்ணப்ப எண்ணைப் பெறுங்கள்
-            </p>
-          </section>
-        </>
-      )}
-
-      {page === "subs" && (
-        <main className="inner">
-          <button className="back" onClick={back}>
-            <ArrowLeft size={16} /> முகப்புக்குத் திரும்ப / Back
-          </button>
-
-          <small className="eyebrow">
-            VELAN FAMILY • {cat.en}
-          </small>
-
-          <h1>
-            {cat.ta}
-            <label>{cat.en}</label>
-          </h1>
-
-          <p>{cat.desc}</p>
-
-          {cat.id === "acting" ? (
-            <div className="project-grid">
-              {projects.map((p, i) => (
-                <article className="project" key={p[0]}>
-                          <small>
-                    {i === 0 ? "CASTING OPEN" : "COMING SOON"}
-                  </small>
-                  <h3>{p[0]}</h3>
-                  {p[1] && <p>{p[1]}</p>}
-
-                  {i === 0 ? (
-                    <button
-                      className="gold"
-                      onClick={() => {
-                        S("Acting & Auditions");
-                        J(p[0]);
-                        P("form");
-                      }}
-                    >
-                      APPLY NOW <ArrowRight size={15} />
-                    </button>
-                  ) : (
-                    <p>Auditions not open yet</p>
-                  )}
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="subs">
-              {cat.subs.map((s, i) => (
-                <button
-                  key={s}
-                  onClick={() => {
-                    S(s);
-                    P("form");
-                  }}
-                >
-                  <small>0{i + 1}</small>
-                  <b>{s}</b>
-                  <ChevronRight />
-                </button>
-              ))}
-            </div>
-          )}
         </main>
-      )}
+      </>}
 
-      {page === "form" && (
-        <ApplicationForm
-          cat={cat}
-          sub={sub}
-          project={proj}
-          onBack={() => P("subs")}
-          onDone={D}
-          done={done}
-        />
-      )}
+      {page === "subs" && <main className="vf-inner">
+        <button className="vf-back" onClick={back}><ArrowLeft size={16}/> BACK TO HOME</button>
+        <div className="vf-section-tag">VELAN FAMILY / OPPORTUNITY {String(cats.findIndex(x=>x.id===cat?.id)+1).padStart(2,"0")}</div>
+        <div className="vf-inner-heading"><h1>{cat.ta}<em>{cat.en}</em></h1><p>{cat.desc}</p></div>
+        {cat.id === "acting" ? <div className="vf-project-grid">{projects.map((p,i)=><article className="vf-project" key={p[0]}><small>{i===0?"CASTING OPEN":"COMING SOON"}</small><h3>{p[0]}</h3>{p[1]&&<p>{p[1]}</p>}{i===0?<button className="vf-btn-primary" onClick={()=>{S("Acting & Auditions");J(p[0]);P("form")}}>APPLY NOW <ArrowRight size={15}/></button>:<p>Auditions not open yet</p>}</article>)}</div> : <div className="vf-sub-list">{cat.subs.map((s,i)=><button key={s} onClick={()=>{S(s);P("form");window.scrollTo({top:0,behavior:"smooth"})}}><span>0{i+1}</span><b>{s}</b><MoveUpRight size={17}/></button>)}</div>}
+      </main>}
 
-      {page === "track" && <Track />}
+      {page === "form" && <div className="vf-form-shell"><ApplicationForm cat={cat} sub={sub} project={proj} onBack={()=>P("subs")} onDone={D} done={done}/></div>}
+      {page === "track" && <div className="vf-form-shell"><Track/></div>}
 
-      <footer>
-        <div>
-          <b>VELAN <em>TV</em></b>
-          <p>
-            உங்கள் திறமைக்கு ஒரு மேடை.<br />
-            உங்கள் கனவுகளுக்கு ஒரு குடும்பம்.
-          </p>
-        </div>
-        <div>
-          <b>CONTACT</b>
-          <a href="tel:9345746068">+91 93457 46068</a>
-          <a href="https://wa.me/918807400167">
-            WhatsApp: +91 88074 00167
-          </a>
-        </div>
-        <div className="social-links">
-          <b>FOLLOW VELAN TV</b>
-          <a href="https://www.facebook.com/share/1G4YVRyByD/" target="_blank" rel="noreferrer">
-            <Facebook size={16} /> Facebook
-          </a>
-          <a href="https://www.instagram.com/velan_tv1?lqvp=cXduN3I1dzZiNHJ5" target="_blank" rel="noreferrer">
-            <Instagram size={16} /> Instagram
-          </a>
-          <a href="https://youtube.com/@velantv167?si=tdJCTiUG2geP75nY" target="_blank" rel="noreferrer">
-            <Youtube size={16} /> YouTube
-          </a>
-          <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
-            <Music2 size={16} /> tiktok.com
-          </a>
-        </div>
+      <footer className="vf-footer">
+        <div className="vf-footer-main"><div className="vf-footer-brand"><div className="vf-wordmark-static"><span className="vf-monogram">V</span><span className="vf-brandcopy"><b>VELAN <i>TV</i></b><small>THE FAMILY NETWORK</small></span></div><p>உங்கள் திறமைக்கு ஒரு மேடை.<br/>உங்கள் கனவுகளுக்கு ஒரு குடும்பம்.</p></div>
+        <div className="vf-footer-col"><small>GET IN TOUCH</small><a href="tel:9345746068">+91 93457 46068</a><a href="https://wa.me/918807400167">WhatsApp: +91 88074 00167</a></div>
+        <div className="vf-footer-col"><small>FOLLOW VELAN TV</small><a href="https://www.facebook.com/share/1G4YVRyByD/" target="_blank" rel="noreferrer"><Facebook size={15}/> Facebook</a><a href="https://www.instagram.com/velan_tv1?lqvp=cXduN3I1dzZiNHJ5" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram</a><a href="https://youtube.com/@velantv167?si=tdJCTiUG2geP75nY" target="_blank" rel="noreferrer"><Youtube size={15}/> YouTube</a><a href="https://www.tiktok.com/" target="_blank" rel="noreferrer"><Music2 size={15}/> TikTok</a></div></div>
+        <div className="vf-footer-bottom"><span>© {new Date().getFullYear()} VELAN TV. ALL RIGHTS RESERVED.</span><button onClick={()=>P("track")}>TRACK APPLICATION <ArrowRight size={14}/></button><span>MADE FOR THE NEXT CHAPTER.</span></div>
       </footer>
-
-      <div className="mobile">
-        <a href="tel:9345746068">
-          <Phone size={16} /> CALL NOW
-        </a>
-        <a href="https://wa.me/918807400167">
-          <Send size={16} /> WHATSAPP
-        </a>
-      </div>
+      <div className="vf-mobile-actions"><a href="tel:9345746068"><Phone size={16}/> CALL</a><a href="https://wa.me/918807400167"><Send size={16}/> WHATSAPP</a></div>
     </div>
   );
 }
