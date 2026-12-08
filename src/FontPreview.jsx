@@ -11,7 +11,7 @@ export default function FontPreview() {
       <section className="fg-hero">
         <div className="fg-kicker"><span/> TYPOGRAPHY STUDY · VELAN FAMILY</div>
         <p className="fg-overline">THE NEXT CHAPTER STARTS HERE</p>
-        <h1>{tamilHeading}</h1>
+        <h1 className="fg-gold-emboss">{tamilHeading}</h1>
         <p className="fg-lead">{tamilBody}</p>
         <div className="fg-en">{englishLine}</div>
         <div className="fg-specimen-mark">Aa <span>அ ஆ இ ஈ</span></div>
@@ -27,7 +27,7 @@ export default function FontPreview() {
       </section>
       <section className="fg-lockup">
         <div className="fg-section-label">02 / BRAND IN CONTEXT</div>
-        <div className="fg-lockup-grid"><div><span>THE TAMIL HEADLINE</span><h2>திறமைகள்<br/><em>ஒன்றாகும் இடம்.</em></h2></div><div><span>THE SUPPORTING COPY</span><p>{tamilBody}</p><small>{englishLine}</small></div></div>
+        <div className="fg-lockup-grid"><div><span>THE TAMIL HEADLINE</span><h2 className="fg-gold-emboss">திறமைகள்<br/><em>ஒன்றாகும் இடம்.</em></h2></div><div><span>THE SUPPORTING COPY</span><p>{tamilBody}</p><small>{englishLine}</small></div></div>
         <div className="fg-footer-line"><span>VELAN FAMILY</span><span>FONT SPECIMEN · CONCEPT PREVIEW</span></div>
       </section>
       <footer className="fg-bottom"><span>VELAN FAMILY — TYPE STUDY</span><a href="/">RETURN TO WEBSITE ↗</a></footer>
