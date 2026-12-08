@@ -19,3 +19,71 @@
 .social-links a:hover{color:var(--accent2)}
 .social-links a svg{flex:none;color:var(--accent)}
 @media(max-width:760px){.social-links a{font-size:12px}}
+
+
+/* VELAN FAMILY FINAL — typography-only premium black / gold system */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{font-family:"Noto Sans Tamil","DM Sans",sans-serif;color:#f7f3e9;background:#050505;--ink:#050505;--panel:#0d0d0d;--panel2:#141414;--paper:#f7f3e9;--muted:#aaa49a;--accent:#d5b36a;--accent2:#f0d99a;--line:#d5b36a35;--soft:#d5b36a12;--radius:3px;color-scheme:dark}
+html,body{background:#050505!important;font-family:"Noto Sans Tamil","DM Sans",sans-serif}
+button,input,textarea,select{font-family:"Noto Sans Tamil","DM Sans",sans-serif}
+.app{background:#050505}
+.app>header{background:#050505;border-bottom:1px solid #d5b36a55;backdrop-filter:none}
+.brand{gap:0}.play{display:none}.brand b{font-family:"DM Sans",sans-serif;letter-spacing:4px;color:#f0d99a}.brand small{font-family:"DM Sans",sans-serif;color:#aaa49a;letter-spacing:2px}
+.app>header>a{font-family:"DM Sans",sans-serif;color:#f0d99a}
+.hero{min-height:620px;background:#050505!important;display:flex;align-items:center;justify-content:center;padding:110px 24px 120px}
+.hero:before,.shade{display:none!important}.hero-copy{max-width:880px}
+.kicker,.eyebrow,.heading>small,.journey small{font-family:"DM Sans",sans-serif;color:#d5b36a;letter-spacing:3px}
+.hero-logo{font-family:"DM Sans",sans-serif;text-shadow:none;letter-spacing:clamp(5px,1.4vw,14px);color:#f7f3e9}
+.hero-logo i,.hero h1 em{color:#d5b36a}
+.hero h1{font-family:"Noto Sans Tamil",sans-serif;font-weight:600;line-height:1.8;color:#f7f3e9}
+.hero-copy>p{font-family:"DM Sans",sans-serif;color:#aaa49a}
+.gold{background:#d5b36a;color:#080808;border:1px solid #f0d99a;box-shadow:none;border-radius:3px;font-family:"DM Sans","Noto Sans Tamil",sans-serif}
+.gold:hover{background:#f0d99a;transform:translateY(-2px);box-shadow:none}
+.outline{background:transparent;border:1px solid #d5b36a;color:#f0d99a;border-radius:3px;backdrop-filter:none}
+.hero-foot{background:#080808;border-color:#d5b36a35;color:#f0d99a}
+.hero-foot span:last-child{font-family:"DM Sans",sans-serif}
+.intro{border-color:#d5b36a35;color:#d5b36a}.intro>svg,.ico{display:none!important}
+.intro b,.heading h2,.journey h2{color:#f7f3e9}
+.intro p,.heading p,.inner>p{color:#aaa49a}
+.categories{max-width:1180px}.cards{gap:14px}
+.card{background:#0a0a0a;border:1px solid #d5b36a55;border-radius:3px;box-shadow:none;min-height:220px}
+.card:after{display:none}.card:hover{background:#111;border-color:#f0d99a;transform:translateY(-3px);box-shadow:none}
+.card b{font-family:"Noto Sans Tamil",sans-serif;color:#f7f3e9}
+.card label,.card strong{font-family:"DM Sans",sans-serif;color:#d5b36a}
+.card p{color:#aaa49a}.num{font-family:"DM Sans",sans-serif;color:#d5b36a}
+.journey{background:#090909;border-color:#d5b36a35}.journey p{color:#c9c1b4}
+.inner{max-width:1000px}.back{background:transparent;border:1px solid #d5b36a55;border-radius:3px;color:#f0d99a}
+.inner h1{color:#f7f3e9;font-family:"Noto Sans Tamil",sans-serif;font-weight:600}
+.inner h1 label{font-family:"DM Sans",sans-serif;color:#d5b36a}
+.subs button{background:#0a0a0a;border:1px solid #d5b36a45;border-radius:3px}
+.subs button:hover{background:#121212;border-color:#d5b36a;transform:translateX(2px)}
+.subs button b{font-family:"Noto Sans Tamil",sans-serif;color:#f7f3e9}
+.subs button small,.subs button svg{color:#d5b36a}
+.project{background:#0a0a0a;border:1px solid #d5b36a45;border-radius:3px}
+.project small{color:#d5b36a}.project h3{font-family:"Noto Sans Tamil",sans-serif;color:#f0d99a}
+.inner form{background:#090909;border:1px solid #d5b36a55;border-radius:3px}
+.inner form h3{font-family:"Noto Sans Tamil",sans-serif;color:#f0d99a;border-color:#d5b36a35}
+.fields label{font-family:"Noto Sans Tamil",sans-serif;color:#e7dfd1}
+.fields input{background:#050505;border:1px solid #5e5135;border-radius:3px;color:#fff;font-family:"Noto Sans Tamil","DM Sans",sans-serif}
+.fields input:focus{border-color:#f0d99a;box-shadow:0 0 0 2px #d5b36a20}
+.upload{background:#0a0a0a;border:1px dashed #d5b36a;color:#f0d99a;border-radius:3px}
+.consent{color:#aaa49a}.consent input{accent-color:#d5b36a}.privacy{color:#aaa49a}
+.appid{background:#0a0a0a;border:1px solid #d5b36a;border-radius:3px;color:#f0d99a}.appid b{color:#fff}
+.app>footer{background:#050505;border-top:1px solid #d5b36a55}
+.app>footer b{font-family:"DM Sans",sans-serif;color:#f0d99a}
+.app>footer p,.app>footer a{color:#aaa49a}
+.social-links a:hover{color:#f0d99a}.social-links a svg{color:#d5b36a}
+.mobile{background:#050505;border-color:#d5b36a55}
+.mobile a{background:#d5b36a;color:#080808;border-radius:3px;font-family:"DM Sans",sans-serif}
+.mobile a:last-child{background:#0a0a0a;color:#f0d99a;border:1px solid #d5b36a}
+.admin-screen{background:#050505;font-family:"Noto Sans Tamil","DM Sans",sans-serif}
+.admin-mark,.admin-brand>span{background:#d5b36a;color:#080808;box-shadow:none;border-radius:3px}
+.admin-login h1,.admin-brand b,.admin-page-heading h1{font-family:"DM Sans","Noto Sans Tamil",sans-serif}
+.admin-kicker,.admin-page-heading small,.admin-modal-head small,.admin-brand small{font-family:"DM Sans",sans-serif;color:#d5b36a}
+.admin-login input,.admin-modal select,.admin-modal textarea{background:#050505;border:1px solid #5e5135;border-radius:3px;font-family:"Noto Sans Tamil","DM Sans",sans-serif}
+.admin-primary{background:#d5b36a;color:#080808;border:1px solid #f0d99a;border-radius:3px;box-shadow:none;font-family:"DM Sans",sans-serif}
+.admin-top,.admin-sidebar,.admin-app-card,.admin-data-card,.admin-modal{background:#080808;border-color:#d5b36a35}
+.admin-sidebar button:hover,.admin-sidebar button.active{background:#d5b36a12;border-color:#d5b36a55;color:#f0d99a}
+.admin-app-card,.admin-data-card{border-radius:3px}
+@media(max-width:760px){.hero{min-height:600px;padding:70px 18px 105px}.hero-foot span:last-child{font-size:7px}.cards{grid-template-columns:1fr 1fr}.card{min-height:200px}.admin-sidebar{background:#080808}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}}
