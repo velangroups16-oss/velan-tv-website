@@ -10,7 +10,7 @@ const cats = [
     ta: "வேலைவாய்ப்புகள்",
     en: "Join In – Backend Career Opportunities",
     icon: BriefcaseBusiness,
-    desc: "வேலன் டிவி குழுவில் இணைந்து பணியாற்றுங்கள்",
+    desc: "வேலன் டிவியின் பக்தி நிகழ்ச்சிகளுக்குப் பின்னணியில் பணியாற்றுங்கள்",
     subs: [
       "கேமராமேன் / Cameraman",
       "வீடியோ எடிட்டர் / Video Editor",
@@ -24,7 +24,7 @@ const cats = [
     ta: "நிகழ்ச்சித் தொகுப்பாளர்கள்",
     en: "Anchor / Video Jockey Registration",
     icon: Mic2,
-    desc: "உங்கள் பேச்சுத் திறமையை வெளிப்படுத்துங்கள்",
+    desc: "ஆன்மீக நிகழ்ச்சிகளைத் தொகுத்து வழங்குங்கள்",
     subs: [
       "நிகழ்ச்சித் தொகுப்பாளர் / TV Anchor",
       "களத் தொகுப்பாளர் / Field Anchor"
@@ -35,7 +35,7 @@ const cats = [
     ta: "நடிப்பு மற்றும் ஆடிஷன்கள்",
     en: "Acting – Audition Registration",
     icon: Clapperboard,
-    desc: "புதிய படைப்புகளில் நடிக்கும் வாய்ப்புகளுக்கான பதிவு",
+    desc: "பக்தி மற்றும் ஆன்மீகத் திரைப்படங்களுக்கான நடிப்புப் பதிவு",
     subs: []
   },
   {
@@ -43,7 +43,7 @@ const cats = [
     ta: "ஆன்மீகம் மற்றும் ஜோதிடம்",
     en: "Spirituality & Astrology",
     icon: Flower2,
-    desc: "வேலன் டிவி நிகழ்ச்சிகளில் பங்கேற்க விண்ணப்பிக்கவும்",
+    desc: "ஆன்மீக மற்றும் பக்தி நிகழ்ச்சிகளில் பங்கேற்க விண்ணப்பிக்கவும்",
     subs: [
       "கோவில்கள் / Temples",
       "ஜோதிடம் / Astrology",
@@ -62,7 +62,7 @@ const cats = [
     ta: "ஃப்ரீலான்சர் வாய்ப்புகள்",
     en: "Freelancers",
     icon: Users,
-    desc: "திட்ட அடிப்படையில் வேலன் டிவியுடன் இணைந்து பணியாற்றுங்கள்",
+    desc: "பக்தி நிகழ்ச்சிகளின் தயாரிப்பில் சுயாதீனமாக இணையுங்கள்",
     subs: [
       "ஃப்ரீலான்ஸ் தொகுப்பாளர் / Freelance Anchor",
       "ஃப்ரீலான்ஸ் எடிட்டர் / Freelance Editor",
@@ -74,7 +74,7 @@ const cats = [
     ta: "விளம்பரம் மற்றும் கட்டண விளம்பரங்கள்",
     en: "Advertisement & Paid Promotions",
     icon: Megaphone,
-    desc: "உங்கள் நிறுவனம், தயாரிப்பு அல்லது சேவையை விளம்பரப்படுத்துங்கள்",
+    desc: "ஆன்மீகப் பார்வையாளர்களைச் சென்றடைய விளம்பர வாய்ப்புகள்",
     subs: [
       "YouTube Video Advertisement",
       "YouTube Shorts Promotion",
@@ -94,6 +94,8 @@ const cats = [
   }
 ];
 
+
+const projects = [["பக்தி திரைப்படம்", "Devotional Film — Casting Registration"], ["புதிய ஆன்மீகத் தொடர்", "Coming Soon"]];
 
 const prefixes = {
   careers: "CAR",
@@ -181,54 +183,39 @@ export default function App() {
   const scrollJoin = () => document.getElementById("opportunities")?.scrollIntoView({behavior:"smooth"});
   return (
     <div className="vf-site">
-      <div className="vf-topline"><span>INDEPENDENT MEDIA • TAMIL CONTENT • CREATIVE COMMUNITY</span><span>CHENNAI · TAMIL NADU · WORLDWIDE</span></div>
+      <div className="vf-topline"><span>தமிழ் பக்தி • ஆன்மீகம் • தெய்வீகப் பண்பாடு</span><span>DEVOTIONAL MEDIA NETWORK</span></div>
       <header className="vf-header">
         <button className="vf-wordmark" onClick={back} aria-label="Velan TV home">
-          <span className="vf-monogram">V</span><span className="vf-brandcopy"><b>VELAN <i>TV</i></b><small>THE FAMILY NETWORK</small></span>
+          <span className="vf-monogram">V</span><span className="vf-brandcopy"><b>VELAN <i>TV</i></b><small>DEVOTIONAL MEDIA NETWORK</small></span>
         </button>
         <nav className={menuOpen ? "vf-nav is-open" : "vf-nav"}>
           <button onClick={() => {back();setMenuOpen(false)}}>முகப்பு <small>HOME</small></button>
-          <button onClick={() => {scrollJoin();setMenuOpen(false)}}>வாய்ப்புகள் <small>OPPORTUNITIES</small></button>
+          <button onClick={() => {scrollJoin();setMenuOpen(false)}}>பங்கேற்க <small>PARTICIPATE</small></button>
           <button onClick={() => {P("track");setMenuOpen(false);window.scrollTo({top:0,behavior:"smooth"})}}>விண்ணப்ப நிலை <small>TRACK</small></button>
         </nav>
-        <button className="vf-header-cta" onClick={scrollJoin}>JOIN THE FAMILY <MoveUpRight size={15}/></button>
+        <button className="vf-header-cta" onClick={scrollJoin}>பங்கேற்க பதிவு செய்யுங்கள் <MoveUpRight size={15}/></button>
         <button className="vf-menu" aria-label="Menu" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X/>:<Menu/>}</button>
       </header>
 
       {page === "home" && <>
         <main>
-          <section className="vf-hero">
-            <div className="vf-hero-grid">
-              <div className="vf-hero-copy">
-                <div className="vf-overline"><span></span> A PLACE TO BELONG. A SPACE TO GROW.</div>
-                <div className="vf-title-lockup"><span>VELAN</span><i>TV</i></div>
-                <h1>உங்கள் திறமைக்கு<br/><em>ஒரு புதிய மேடை.</em></h1>
-                <p className="vf-hero-desc">உங்கள் கனவுகளுக்கும் திறமைக்கும் வாய்ப்பளிக்கும் வேலன் குடும்பத்தில் இணையுங்கள்.</p>
-                <p className="vf-hero-en">Bring your talent. Find your people. Build something meaningful with VELAN TV.</p>
-                <div className="vf-hero-actions">
-                  <button className="vf-btn-primary" onClick={scrollJoin}>EXPLORE OPPORTUNITIES <ArrowRight size={16}/></button>
-                  <button className="vf-btn-text" onClick={()=>P("track")}>Track your application <MoveUpRight size={15}/></button>
-                </div>
-                <div className="vf-hero-meta"><span><b>01</b> CHOOSE YOUR PATH</span><span><b>02</b> SHARE YOUR STORY</span><span><b>03</b> JOIN THE FAMILY</span></div>
-              </div>
-              <aside className="vf-hero-side">
-                <div className="vf-side-index">EST. FOR THE NEXT GENERATION</div>
-                <div className="vf-side-rule"></div>
-                <div className="vf-side-quote">“ஒவ்வொரு திறமைக்கும்<br/><strong>ஒரு வாய்ப்பு தேவை.</strong>”</div>
-                <div className="vf-side-caption">YOUR NEXT CHAPTER<br/>STARTS WITH ONE STEP.</div>
-                <div className="vf-side-number">V<span>/</span>01</div>
-              </aside>
-            </div>
-            <div className="vf-hero-bottom"><span>VELAN FAMILY REGISTRATION</span><span>OPEN FOR APPLICATIONS <i></i></span></div>
-          </section>
+          <section className="vf-hero vf-devotional-hero">
+<div className="vf-hero-temple-art" aria-hidden="true"><div className="vf-temple-halo"></div><div className="vf-temple-gopuram"><i></i><i></i><i></i><i></i><b></b></div><div className="vf-temple-pillars"></div></div>
+<div className="vf-hero-grid"><div className="vf-hero-copy">
+<div className="vf-overline"><span></span> தமிழ் ஆன்மீகத்தின் குரல் • THE DEVOTIONAL VOICE</div>
+<div className="vf-title-lockup"><span>VELAN</span><i>TV</i></div>
+<h1 className="vf-devotional-title">பக்தியும் ஆன்மீகமும்<br/><em>ஒன்றிணையும் தளம்.</em></h1>
+<p className="vf-hero-desc">தமிழகத்தின் திருக்கோயில்கள், தெய்வீக மரபுகள், அருள்வாக்கு, ஆன்மீக நிகழ்ச்சிகள் — உங்கள் அனுபவங்களையும் திறமைகளையும் உலகம் அறிய வேலன் டிவியுடன் இணையுங்கள்.</p>
+<p className="vf-hero-en">A devotional media platform celebrating Tamil spirituality, temple traditions and sacred stories.</p>
+<div className="vf-hero-actions"><button className="vf-btn-primary" onClick={scrollJoin}>நிகழ்ச்சியில் பங்கேற்க <ArrowRight size={16}/></button><button className="vf-btn-text" onClick={()=>P("track")}>விண்ணப்ப நிலையை அறிய <MoveUpRight size={15}/></button></div>
+<div className="vf-hero-meta"><span><b>01</b> திருக்கோயில்கள்</span><span><b>02</b> ஆன்மீக ஆளுமைகள்</span><span><b>03</b> பக்தி நிகழ்ச்சிகள்</span></div>
+</div><aside className="vf-hero-side"><div className="vf-side-index">பக்திப் பயணத்தின் ஓர் அங்கமாகுங்கள்</div><div className="vf-side-rule"></div><div className="vf-side-quote">“இறைநம்பிக்கையின்<br/><strong>குரலாக இணைவோம்.</strong>”</div><div className="vf-side-caption">TEMPLE STORIES · DIVINE CULTURE<br/>DEVOTIONAL PROGRAMMES</div><div className="vf-side-number">ஓம்<span> / </span>01</div></aside></div>
+<div className="vf-hero-bottom"><span>VELAN TV • DEVOTIONAL MEDIA</span><span>பங்கேற்புப் பதிவு திறந்துள்ளது <i></i></span></div></section>
 
-          <section className="vf-intro">
-            <div className="vf-section-tag">01 / THE COMMUNITY</div>
-            <div className="vf-intro-content"><h2>திறமைகள்<br/><em>ஒன்றாகும் இடம்.</em></h2><div><p>வேலன் டிவி என்பது ஒரு ஊடகம் மட்டுமல்ல — பல்வேறு திறமைகள், அனுபவங்கள், கனவுகள் ஒன்றிணையும் குடும்பம்.</p><p className="vf-muted">Whether you work behind the camera, step in front of it, or have a story worth sharing — there is a place for you here.</p></div></div>
-          </section>
-
-          <section className="vf-opportunities" id="opportunities">
-            <div className="vf-section-head"><div><div className="vf-section-tag">02 / FIND YOUR PLACE</div><h2>உங்களுக்கான <em>வாய்ப்பு.</em></h2></div><p>Choose a category to discover the right way to be part of VELAN TV.</p></div>
+          <section className="vf-intro vf-devotional-intro"><div className="vf-section-tag">01 / OUR DEVOTIONAL MISSION</div><div className="vf-intro-content"><h2>மரபைக் காப்போம்.<br/><em>ஆன்மீகத்தைப் பகிர்வோம்.</em></h2><div><p>தமிழகத்தின் திருக்கோயில் வரலாறுகள், வழிபாட்டு மரபுகள், பக்தி அனுபவங்கள், ஆன்மீக ஆளுமைகள் மற்றும் தெய்வீக நிகழ்வுகளை மக்களிடம் கொண்டு சேர்ப்பதே வேலன் டிவியின் நோக்கம்.</p><p className="vf-muted">From sacred temple traditions to meaningful devotional conversations — we bring faith, heritage and people together through Tamil media.</p></div></div></section>
+<section className="vf-showcase"><div className="vf-showcase-visual"><span className="vf-showcase-om">ஓம்</span><span className="vf-showcase-kicker">VELAN TV PRESENTS</span><strong>பேசும்<br/>தெய்வங்கள்</strong><small>DEVOTIONAL STORIES • DIVINE EXPERIENCES</small></div><div className="vf-showcase-copy"><div className="vf-section-tag">02 / FEATURED DEVOTIONAL SERIES</div><h2>பேசும் <em>தெய்வங்கள்</em></h2><p>இறை அனுபவங்கள், அருள்வாக்கு, ஆன்மீகப் பயணங்கள் மற்றும் பக்தர்களின் நம்பிக்கைக் கதைகள் இடம்பெறும் வேலன் டிவியின் சிறப்பு நிகழ்ச்சி.</p><button className="vf-btn-primary" onClick={()=>choose(cats.find(x=>x.id==="spirituality"))}>நிகழ்ச்சியில் பங்கேற்க <ArrowRight size={16}/></button></div></section>
+<section className="vf-opportunities" id="opportunities">
+            <div className="vf-section-head"><div><div className="vf-section-tag">03 / PARTICIPATE WITH VELAN TV</div><h2>ஆன்மீகத் தளத்தில் <em>இணைந்திடுங்கள்.</em></h2></div><p>திருக்கோயில்கள், ஆன்மீக ஆளுமைகள், கலைஞர்கள் மற்றும் பக்தி நிகழ்ச்சிகளுக்கான பங்கேற்புப் பிரிவைத் தேர்ந்தெடுக்கவும்.</p></div>
             <div className="vf-op-grid">
               {cats.map((c,i)=>{const Icon=c.icon;return <button className="vf-op-card" key={c.id} onClick={()=>choose(c)}>
                 <div className="vf-op-top"><span>0{i+1} / 06</span><MoveUpRight size={18}/></div>
@@ -240,8 +227,8 @@ export default function App() {
           </section>
 
           <section className="vf-process">
-            <div className="vf-section-tag">03 / SIMPLE BY DESIGN</div>
-            <div className="vf-process-layout"><h2>உங்கள் பயணம்<br/><em>இங்கே தொடங்குகிறது.</em></h2><div className="vf-steps">
+            <div className="vf-section-tag">04 / JOIN THE DEVOTIONAL JOURNEY</div>
+            <div className="vf-process-layout"><h2>உங்கள் இறைபணி<br/><em>இங்கே தொடங்கட்டும்.</em></h2><div className="vf-steps">
               <div><b>01</b><span><strong>தேர்வு செய்யுங்கள்</strong><small>Choose the opportunity that fits you.</small></span></div>
               <div><b>02</b><span><strong>விவரங்களைப் பகிருங்கள்</strong><small>Complete your application with the required details.</small></span></div>
               <div><b>03</b><span><strong>விண்ணப்ப எண்ணைப் பெறுங்கள்</strong><small>Keep your application ID to track progress.</small></span></div>
@@ -261,7 +248,7 @@ export default function App() {
       {page === "track" && <div className="vf-form-shell"><Track/></div>}
 
       <footer className="vf-footer">
-        <div className="vf-footer-main"><div className="vf-footer-brand"><div className="vf-wordmark-static"><span className="vf-monogram">V</span><span className="vf-brandcopy"><b>VELAN <i>TV</i></b><small>THE FAMILY NETWORK</small></span></div><p>உங்கள் திறமைக்கு ஒரு மேடை.<br/>உங்கள் கனவுகளுக்கு ஒரு குடும்பம்.</p></div>
+        <div className="vf-footer-main"><div className="vf-footer-brand"><div className="vf-wordmark-static"><span className="vf-monogram">V</span><span className="vf-brandcopy"><b>VELAN <i>TV</i></b><small>DEVOTIONAL MEDIA NETWORK</small></span></div><p>தமிழ் ஆன்மீகத்தின் குரல்.<br/>பக்தி மரபுகளின் தளம்.</p></div>
         <div className="vf-footer-col"><small>GET IN TOUCH</small><a href="tel:9345746068">+91 93457 46068</a><a href="https://wa.me/918807400167">WhatsApp: +91 88074 00167</a></div>
         <div className="vf-footer-col"><small>FOLLOW VELAN TV</small><a href="https://www.facebook.com/share/1G4YVRyByD/" target="_blank" rel="noreferrer"><Facebook size={15}/> Facebook</a><a href="https://www.instagram.com/velan_tv1?lqvp=cXduN3I1dzZiNHJ5" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram</a><a href="https://youtube.com/@velantv167?si=tdJCTiUG2geP75nY" target="_blank" rel="noreferrer"><Youtube size={15}/> YouTube</a><a href="https://www.tiktok.com/" target="_blank" rel="noreferrer"><Music2 size={15}/> TikTok</a></div></div>
         <div className="vf-footer-bottom"><span>© {new Date().getFullYear()} VELAN TV. ALL RIGHTS RESERVED.</span><button onClick={()=>P("track")}>TRACK APPLICATION <ArrowRight size={14}/></button><span>MADE FOR THE NEXT CHAPTER.</span></div>
