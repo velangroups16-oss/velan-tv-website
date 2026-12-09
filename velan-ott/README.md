@@ -21,7 +21,6 @@ Add these in Vercel → Project → Settings → Environment Variables:
 - \`GOOGLE_CLIENT_SECRET\` — OAuth Web Client Secret
 - \`GOOGLE_REDIRECT_URI\` — \`https://YOUR-VERCEL-DOMAIN/api/google-callback\`
 - \`GOOGLE_REFRESH_TOKEN\` — generated in the next step
-- Optional \`GOOGLE_DRIVE_ROOT_FOLDER_ID\` — if you want an existing Drive folder as the parent; otherwise the app creates/finds \`Velan OTT Applications\`.
 
 ## Connect owner Drive once
 After adding the first three variables and deploying, sign in to the owner Google account and open \`https://YOUR-VERCEL-DOMAIN/api/google-auth\`. Approve Drive file access. Copy the refresh token shown on the callback page and add it to Vercel as \`GOOGLE_REFRESH_TOKEN\`, then redeploy. Do not share this token or commit it to GitHub.
