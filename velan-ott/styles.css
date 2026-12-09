@@ -13,3 +13,56 @@ footer{border-top:1px solid var(--line);padding:27px 9%;display:flex;align-items
 @media(max-width:900px){.site-header{padding:0 5%}.site-header nav{gap:20px}.hero{padding:65px 7%;gap:3%}.hero-art{transform:scale(.88);transform-origin:center right}.intro-section{padding:65px 7%;grid-template-columns:.5fr 2fr}.intro-note{display:none}.opportunities-section{padding:85px 7%}.process-section{padding:65px 7%;grid-template-columns:1fr;gap:30px}.closing-band{margin:55px 7% 70px;padding:38px}.opportunity-card{min-height:215px}}
 @media(max-width:650px){.site-header{height:70px;padding:0 5%}.brand-name{font-size:19px}.brand-mark{width:30px;height:30px}.site-header nav{display:none;position:absolute;top:69px;left:0;right:0;padding:20px 6%;background:#211311;border-bottom:1px solid var(--line);flex-direction:column;gap:18px}.site-header nav.show{display:flex}.header-cta{margin-left:auto;margin-right:13px;padding:9px 11px;font-size:11px}.menu{display:block;background:none;border:0;color:var(--gold2);font-size:23px}.hero{padding:58px 7% 45px;display:flex;flex-direction:column;align-items:stretch;gap:20px;min-height:0}.hero-kicker{font-size:13px;margin:30px 0 10px}.hero h1{font-size:43px;line-height:1.55}.hero-desc{font-size:13px;line-height:2;margin:15px 0 24px}.hero-actions{gap:18px}.primary-btn{padding:13px 15px;font-size:11px}.text-link{font-size:11px}.hero-foot{margin-top:37px;font-size:8px}.hero-art{height:350px;max-width:100%;transform:none;justify-self:auto}.orbit-one{width:300px;height:300px}.orbit-two{width:260px;height:350px}.art-sun{width:210px;height:210px}.art-panel{width:230px;height:300px;padding:17px}.art-symbol{font-size:115px}.art-caption b{font-size:31px}.art-stamp{right:4%;bottom:15px;width:72px;height:72px;font-size:9px}.art-index{left:4%;top:9%}.intro-section{padding:48px 7%;display:block}.intro-section>.section-index{margin-bottom:30px}.intro-main h2,.process-content h2{font-size:29px;line-height:1.7}.intro-main p{font-size:12px;line-height:2.1}.opportunities-section{padding:65px 6% 75px}.section-heading{display:block;margin-bottom:27px}.section-heading h2{font-size:30px}.section-heading>p{font-size:11px;margin-top:13px}.opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.opportunity-card{min-height:180px;padding:17px 14px}.card-no{font-size:8px}.card-icon{font-size:24px;margin:22px 0 10px}.opportunity-card b{font-size:16px}.opportunity-card small{font-size:7px;letter-spacing:.11em}.card-arrow{right:14px;bottom:15px;font-size:18px}.process-section{padding:50px 7%;gap:25px}.process-content{display:block}.process-content h2{margin-bottom:25px}.process-steps{gap:16px}.process-steps b{font-size:12px}.process-steps p{font-size:10px}.closing-band{margin:35px 5% 50px;padding:27px 22px;display:block}.closing-band h2{font-size:27px;line-height:1.7}.closing-band button{margin-top:24px;padding:13px 17px;font-size:11px}footer{padding:22px 6%;flex-wrap:wrap}footer>span{display:none}footer>small{font-size:8px}.panel{padding:29px 20px}.panel h2{font-size:23px}.two{grid-template-columns:1fr}.modal{padding:10px}.panel{max-height:96vh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Refined Tamil typography: restrained weights, tighter rhythm, clearer reading */
+:root{--tamil:"Noto Sans Tamil",sans-serif;--tamil-serif:"Noto Sans Tamil",sans-serif}
+body{font-family:var(--tamil);font-weight:400;letter-spacing:0}
+.brand-name,.footer-brand{font-family:var(--tamil);font-weight:700;letter-spacing:-.035em}
+.brand-name i,.footer-brand i{font-family:var(--display);font-weight:600}
+.hero h1,.intro-main h2,.section-heading h2,.process-content h2,.closing-band h2{font-family:var(--tamil);font-weight:600;letter-spacing:-.045em;line-height:1.42}
+.hero h1{font-size:clamp(39px,4.6vw,66px);line-height:1.48}
+.hero-kicker,.hero-desc,.intro-main p,.section-heading>p,.process-steps p,.opportunity-card b{font-family:var(--tamil);font-weight:400;letter-spacing:0}
+.opportunity-card b{font-weight:600;font-size:18px}
+.site-header nav a,.header-cta,.primary-btn,.text-link,.closing-band button{font-family:var(--tamil);font-weight:500}
+.panel{font-family:var(--tamil)}
+.panel h2{font-family:var(--tamil);font-weight:600;letter-spacing:-.03em}
+.panel label{font-family:var(--tamil);font-weight:500}
+.panel input{font-family:var(--latin),var(--tamil)}
+.wizard-panel{width:min(690px,100%);padding:30px 34px 34px}
+.wizard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:#aa987e;font:10px var(--latin);letter-spacing:.15em}
+.wizard-back{border:0;background:none;color:var(--gold2);padding:4px 0;cursor:pointer;font:12px var(--latin)}
+.wizard-top .close{position:static;font-size:25px;line-height:1}
+.step-intro{font-size:13px;line-height:1.9;color:#b7a998;margin:10px 0 18px}
+.choice-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.choice-row{display:grid;grid-template-columns:42px 1fr 24px;gap:12px;align-items:center;text-align:left;padding:17px 12px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cream);cursor:pointer;transition:background .2s}
+.choice-row:hover{background:#ffffff09}
+.choice-index{font:10px var(--latin);color:var(--gold)}
+.choice-row b{display:block;font:600 14px var(--tamil);color:#f0e5d5}
+.choice-row small{display:block;font:10px var(--latin);color:#9e8d7b;margin-top:4px;letter-spacing:.04em}
+.choice-arrow{font:20px var(--latin);color:var(--gold);justify-self:end}
+.role-detail{padding:23px 22px;border:1px solid var(--line);background:#ffffff05;margin:22px 0 20px}
+.detail-label,.role-summary>span{font:10px var(--latin);letter-spacing:.16em;color:var(--gold)}
+.role-detail h3{font:600 22px var(--latin);color:#f0e4d3;margin:13px 0}
+.role-detail p{font:400 13px/2 var(--tamil);color:#b9aa98;margin:0}
+.wizard-actions{display:flex;justify-content:flex-end}
+.wizard-actions .submit{width:auto;padding:14px 20px}
+.role-summary{display:flex;flex-direction:column;gap:7px;padding:13px 15px;border-left:2px solid var(--gold);background:#ffffff06;margin:15px 0 20px}
+.role-summary b{font:500 12px/1.8 var(--tamil);color:#e8d8c2}
+#application-form{display:grid;gap:13px}
+#application-form[hidden]{display:none}
+#application-form label{font-size:11px}
+#application-form input:not([type=checkbox]):not([type=file]){padding:11px 12px;font-size:13px}
+#application-form .upload>small{font-size:10px;font-weight:400}
+#application-form .drop{padding:15px;font-size:12px}
+#application-form .consent{font-size:10px;font-weight:400}
+#application-form .submit{font-family:var(--tamil);font-size:12px}
+@media(max-width:650px){
+ .hero h1{font-size:38px;line-height:1.55}
+ .intro-main h2,.process-content h2,.closing-band h2{font-size:27px;line-height:1.6}
+ .opportunity-card b{font-size:15px}
+ .wizard-panel{padding:24px 18px}
+ .choice-row{padding:15px 8px;grid-template-columns:32px 1fr 20px}
+ .choice-row b{font-size:13px}
+ .role-detail{padding:18px 15px}
+ .role-detail h3{font-size:19px}
+ .role-detail p{font-size:12px}
+}
