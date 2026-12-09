@@ -1,35 +1,38 @@
-# VELAN OTT — Separate Vercel Project
+# VELAN OTT — Multi-page Casting & Careers Portal
 
-This project is independent inside `velan-ott/`. It does not replace the existing website. Create a **new Vercel project** from the same GitHub repository and set Root Directory to `velan-ott`.
+This is a standalone Vercel project inside velan-ott/. The redesign is maintained on design/velan-ott-multipage-preview and does not replace the existing production site.
 
-## Application workflow
-Each of the six category cards opens its own application form. Required: name, age, phone, location, email, consent, and 10–15 photos. The owner’s Google Drive account is authorized once; applicant submissions are saved in the owner’s `Velan OTT Applications/<applicant folder>/` with all photos and `application-details.json`.
+## Experience architecture
+- Home page with six opportunity categories.
+- Category page → department subfolders → individual role detail page → application page.
+- Client-side hash routes provide separate navigable pages without requiring a multi-page build system.
+- Each role page presents its description, responsibilities, relevant skills and suggested tools before the applicant can open the form.
+- Application form collects name, age, phone, location, email, 10–15 profile photos, optional work samples (up to 5 files), and an optional portfolio / Google Drive link.
 
-Images upload directly to Google Drive through resumable upload sessions. Vercel functions only create folders and short-lived upload URLs, so large image files do not pass through the serverless function.
+## Google Drive integration
+The existing Google OAuth flow is retained:
+- api/google-auth.js
+- api/google-callback.js
+- Environment variables: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, GOOGLE_REFRESH_TOKEN
+- Existing Drive root folder: Velan OTT Applications (or GOOGLE_DRIVE_ROOT_FOLDER_ID)
 
-## Google Cloud setup (use the owner’s 5TB Google account)
-1. Sign in to https://console.cloud.google.com/ with the Google account that owns the 5TB Drive.
-2. Create/select a Cloud project and enable **Google Drive API**.
-3. Configure Google Auth Platform / OAuth consent screen. Add the owner as a test user while in Testing.
-4. Create OAuth Client ID → **Web application**.
-5. Add this exact Authorized redirect URI: `https://YOUR-VERCEL-DOMAIN/api/google-callback`.
-6. Copy the Client ID and Client Secret. Never place the Client Secret in source code.
+New upload structure:
+Velan OTT Applications / Category / Department / Role / Applicant /
+- Photos/
+- Work Samples/
+- application-details.json
 
-## Vercel Environment Variables
-Add these in Vercel → Project → Settings → Environment Variables:
-- `GOOGLE_CLIENT_ID` — OAuth Web Client ID
-- `GOOGLE_CLIENT_SECRET` — OAuth Web Client Secret
-- `GOOGLE_REDIRECT_URI` — `https://YOUR-VERCEL-DOMAIN/api/google-callback`
-- `GOOGLE_REFRESH_TOKEN` — generated in the next step
+Uploads use Google Drive resumable upload sessions. The browser sends files directly to Google Drive; the Vercel function creates the folder structure and short-lived upload URLs. OAuth secrets remain in Vercel Environment Variables and must never be committed to GitHub.
 
-## Connect owner Drive once
-After adding the first three variables and deploying, sign in to the owner Google account and open `https://YOUR-VERCEL-DOMAIN/api/google-auth`. Approve Drive file access. Copy the refresh token shown on the callback page and add it to Vercel as `GOOGLE_REFRESH_TOKEN`, then redeploy. Do not share this token or commit it to GitHub.
+## Preview and deployment
+- Preview branch: design/velan-ott-multipage-preview
+- Vercel Root Directory: velan-ott
+- Framework Preset: Other
+- Build Command: blank
+- Output Directory: .
+- Do not deploy to Production until the design and form journey have been reviewed and approved.
 
-## Vercel deployment
-- Import `velangroups16-oss/velan-tv-website` as a **new** Vercel project.
-- Root Directory: `velan-ott`.
-- Framework preset: Other. Build command: blank. Output directory: `.`.
-- Deploy.
-
-## Limits and safety
-10–15 photos per application; each photo max 20MB; total max 150MB. The owner’s OAuth client secret and refresh token remain in Vercel environment variables. The integration uses the narrow `drive.file` scope. Test with sample images before opening publicly. If the OAuth consent screen remains in Testing, Google refresh tokens can expire after seven days; publish/configure the consent screen for ongoing use as required by Google.
+## Upload limits
+- Profile photos: 10–15 images; 20MB each; 150MB combined.
+- Work samples: optional, up to 5 files; 150MB per file.
+- Supported samples: video, image, audio and common document formats.
