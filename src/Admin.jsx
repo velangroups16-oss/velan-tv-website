@@ -672,7 +672,7 @@ export default function Admin() {
               </h1>
 
               <p>
-                Website நிர்வாகம் மற்றும்
+                OTT நிர்வாகம் மற்றும்
                 உள்ளடக்கக் கட்டுப்பாடு
               </p>
             </div>
