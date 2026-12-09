@@ -9,91 +9,40 @@ import { configured, db } from "./supabase";
 
 const cats = [
   {
-    id: "careers",
-    ta: "வேலைவாய்ப்புகள்",
-    en: "Careers",
+    id: "careers", ta: "வேலைவாய்ப்புகள்", en: "Careers",
     icon: BriefcaseBusiness,
-    desc: "வேலன் டிவி குழுவில் இணைந்து பணியாற்றுங்கள்",
-    subs: [
-      "கேமராமேன் / Cameraman",
-      "வீடியோ எடிட்டர் / Video Editor",
-      "உதவி இயக்குநர் / Assistant Director",
-      "தயாரிப்பு உதவியாளர் / Production Assistant",
-      "மற்ற தொழில்நுட்பப் பணிகள் / Other Technical Jobs"
-    ]
+    desc: "வேலன் OTT தயாரிப்பு மற்றும் உள்ளடக்கக் குழுவில் இணையுங்கள்",
+    subs: ["கேமராமேன் / Cameraman","வீடியோ எடிட்டர் / Video Editor","உதவி இயக்குநர் / Assistant Director","தயாரிப்பு உதவியாளர் / Production Assistant","மற்ற தொழில்நுட்பப் பணிகள் / Other Technical Jobs"]
   },
   {
-    id: "anchors",
-    ta: "நிகழ்ச்சித் தொகுப்பாளர்கள்",
-    en: "Anchors",
-    icon: Mic2,
-    desc: "உங்கள் பேச்சுத் திறமையை வெளிப்படுத்துங்கள்",
-    subs: [
-      "நிகழ்ச்சித் தொகுப்பாளர் / TV Anchor",
-      "களத் தொகுப்பாளர் / Field Anchor"
-    ]
-  },
-  {
-    id: "acting",
-    ta: "நடிப்பு மற்றும் ஆடிஷன்கள்",
-    en: "Acting & Auditions",
+    id: "acting", ta: "நடிப்புத் திறமை", en: "Acting Audition",
     icon: Clapperboard,
-    desc: "புதிய படைப்புகளில் நடிக்கும் வாய்ப்புகளுக்கான பதிவு",
+    desc: "வேலன் OTT பிரத்யேக படைப்புகளில் நடிக்கும் வாய்ப்புகளுக்குப் பதிவு செய்யுங்கள்",
     subs: []
   },
   {
-    id: "spirituality",
-    ta: "ஆன்மீகம் மற்றும் ஜோதிடம்",
-    en: "Spirituality & Astrology",
+    id: "anchors", ta: "நிகழ்ச்சித் தொகுப்பாளர்கள்", en: "Anchors",
+    icon: Mic2,
+    desc: "உங்கள் பேச்சுத் திறமையையும் திரை ஆளுமையையும் வெளிப்படுத்துங்கள்",
+    subs: ["தொலைக்காட்சி / OTT தொகுப்பாளர் / TV & OTT Presenter","நிகழ்ச்சித் தொகுப்பாளர் / Programme Anchor","களத் தொகுப்பாளர் / Field Anchor"]
+  },
+  {
+    id: "ott_exclusive", ta: "பிரத்யேக OTT நிகழ்ச்சிகள்", en: "OTT Exclusive",
+    icon: Clapperboard,
+    desc: "பிற சமூக வலைத்தளங்களில் இல்லாத பிரத்யேக நிகழ்ச்சிகள் மற்றும் உள்ளடக்கங்கள்",
+    subs: ["நிகழ்ச்சி முன்மொழிவு / Programme Proposal","உள்ளடக்கக் கூட்டாண்மை / Content Partnership","படைப்பாளர் பதிவு / Creator Submission"]
+  },
+  {
+    id: "pesum_deivangal", ta: "பேசும் தெய்வங்கள்", en: "Pesum Deivangal",
     icon: Flower2,
-    desc: "வேலன் டிவி நிகழ்ச்சிகளில் பங்கேற்க விண்ணப்பிக்கவும்",
-    subs: [
-      "கோவில்கள் / Temples",
-      "ஜோதிடம் / Astrology",
-      "அருள்வாக்கு / Arulvaakku",
-      "குறி மேடை / Kuri Medai",
-      "மாந்திரீகம் / Mantrikam",
-      "பேசும் தெய்வங்கள் / Pesum Deivangal",
-      "வாஸ்து / Vastu",
-      "ஆன்மீகப் பேச்சாளர்கள் / Spiritual Speakers",
-      "ஆன்மீக நிகழ்ச்சிகள் / Spiritual Programs",
-      "ஆயுர்வேத மருத்துவம் / Ayurveda"
-    ]
+    desc: "பேசும் தெய்வங்கள் நிகழ்ச்சியில் பங்கேற்க உங்கள் விவரங்களைப் பதிவு செய்யுங்கள்",
+    subs: ["நிகழ்ச்சிப் பங்கேற்பாளர் / Programme Participant","அருள்வாக்கு வழங்குபவர் / Spiritual Speaker","நிகழ்ச்சி தொடர்பான முன்மொழிவு / Programme Proposal"]
   },
   {
-    id: "freelancers",
-    ta: "ஃப்ரீலான்சர் வாய்ப்புகள்",
-    en: "Freelancers",
-    icon: Users,
-    desc: "திட்ட அடிப்படையில் வேலன் டிவியுடன் இணைந்து பணியாற்றுங்கள்",
-    subs: [
-      "ஃப்ரீலான்ஸ் தொகுப்பாளர் / Freelance Anchor",
-      "ஃப்ரீலான்ஸ் எடிட்டர் / Freelance Editor",
-      "ஃப்ரீலான்ஸ் கேமராமேன் / Freelance Cameraman"
-    ]
-  },
-  {
-    id: "advertisement",
-    ta: "விளம்பரம் மற்றும் கட்டண விளம்பரங்கள்",
-    en: "Advertisement & Paid Promotions",
-    icon: Megaphone,
-    desc: "உங்கள் நிறுவனம், தயாரிப்பு அல்லது சேவையை விளம்பரப்படுத்துங்கள்",
-    subs: [
-      "YouTube Video Advertisement",
-      "YouTube Shorts Promotion",
-      "Instagram Reels Promotion",
-      "Instagram / Facebook Paid Ads",
-      "Sponsored Video",
-      "Brand Promotion",
-      "Product Promotion",
-      "Influencer / Creator Promotion",
-      "Interview / Business Feature",
-      "Event Promotion",
-      "Website / App Promotion",
-      "OTT Advertisement (Velan OTT)",
-      "Paid Social Media Campaign",
-      "Other"
-    ]
+    id: "spiritual_programs", ta: "ஆன்மீக நிகழ்ச்சிகள்", en: "Spiritual Programs",
+    icon: Flower2,
+    desc: "ஆன்மீக அனுபவங்கள், சிந்தனைகள் மற்றும் சிறப்பு நிகழ்ச்சிகளுக்கான பதிவு",
+    subs: ["ஆன்மீகப் பேச்சாளர்கள் / Spiritual Speakers","ஆன்மீக வழிகாட்டிகள் / Spiritual Guides","கோவில் நிகழ்ச்சிகள் / Temple Programs","ஜோதிட நிகழ்ச்சிகள் / Astrology Programs","மாந்திரீகம் / Mantrikam","வாஸ்து / Vastu","ஆயுர்வேதம் / Ayurveda"]
   }
 ];
 
@@ -107,9 +56,9 @@ const prefixes = {
   careers: "CAR",
   anchors: "ANC",
   acting: "ACT",
-  spirituality: "SPR",
-  freelancers: "FRE",
-  advertisement: "ADV"
+  ott_exclusive: "OTT",
+  pesum_deivangal: "PSD",
+  spiritual_programs: "SPR"
 };
 
 // புகைப்படத்தை சிறிய அளவிலான JPEG-ஆக மாற்றுதல்
@@ -199,97 +148,57 @@ export default function App() {
     <div className="app">
       <header>
         <button className="brand" onClick={back}>
-          <span className="play">
-            <Play fill="currentColor" size={16} />
-          </span>
-          <span>
-            <b>VELAN TV</b>
-            <small>YOUR TALENT. YOUR FAMILY.</small>
+          <span className="brand-stack">
+            <small>வேலன் TV</small>
+            <b>VELAN <i>OTT</i></b>
           </span>
         </button>
-        <a href="tel:9345746068">
-          <Phone size={15} /> 93457 46068
-        </a>
+        <nav className="top-nav">
+          <a href="#programmes">நிகழ்ச்சிகள் / Programmes</a>
+          <button className="outline" onClick={() => P("track")}>விண்ணப்ப நிலை / Track Application</button>
+        </nav>
       </header>
 
       {page === "home" && (
         <>
           <section className="hero">
-            <div className="shade"></div>
             <div className="hero-copy">
-              <div className="kicker">✦ VELAN TV PRESENTS ✦</div>
-              <div className="hero-logo">VELAN <i>TV</i></div>
-              <h1>
-                உங்கள் திறமைக்கு ஒரு மேடை.<br />
-                <em>உங்கள் கனவுகளுக்கு ஒரு குடும்பம்.</em>
-              </h1>
-              <p>
-                A Platform for Your Talent.
-                A Family for Your Dreams.
-              </p>
-              <button
-                className="gold"
-                onClick={() =>
-                  document.getElementById("join").scrollIntoView({
-                    behavior: "smooth"
-                  })
-                }
-              >
-                JOIN THE VELAN FAMILY <ArrowRight size={16} />
-              </button>
-              <button
-                className="outline"
-                onClick={() => P("track")}
-              >
-                விண்ணப்ப நிலை / Track Application
+              <div className="kicker">A NEW DIGITAL ENTERTAINMENT EXPERIENCE</div>
+              <div className="hero-logo">VELAN <i>OTT</i></div>
+              <h1>டிஜிட்டலைத் தாண்டி இனி உங்களுக்காக<br /><em>OTT சேவைகள்!</em></h1>
+              <p>யூடியூப், இன்ஸ்டாகிராம் மற்றும் பிற சமூக வலைத்தளங்களில் இல்லாத பிரத்யேக ஆன்மீகக் கண்டென்டுகள், தனித்துவமான நிகழ்ச்சிகள் மற்றும் சிறப்புப் படைப்புகள்.</p>
+              <p className="hero-invite">இதில் நீங்களும் பங்குபெறலாம்.</p>
+              <button className="gold" onClick={() => document.getElementById("programmes").scrollIntoView({behavior:"smooth"})}>
+                EXPLORE VELAN OTT <ArrowRight size={16} />
               </button>
             </div>
             <div className="hero-foot">
-              <span>வேலனுடன் இணைந்து வளருங்கள்!</span>
-              <span>CHENNAI • TAMIL NADU • WORLDWIDE</span>
+              <span>வேலன் TV வழங்கும் பிரத்யேக OTT அனுபவம்</span>
+              <span>EXCLUSIVE • ORIGINAL • SPIRITUAL</span>
             </div>
           </section>
 
           <section className="intro">
-            <Sparkles />
             <div>
-              <b>உங்கள் திறமையை எங்களுடன் பகிருங்கள்</b>
-              <p>
-                Share your talent. Explore opportunities.
-                Become part of the Velan family.
-              </p>
+              <b>உள்ளடக்கத்தைத் தாண்டி — உங்களுக்கான ஒரு புதிய மேடை</b>
+              <p>பிரத்யேக நிகழ்ச்சிகளைப் பாருங்கள். உங்கள் திறமையைப் பகிருங்கள். வேலன் OTT-யின் அடுத்த படைப்பில் நீங்களும் இடம்பெறுங்கள்.</p>
             </div>
           </section>
 
-          <section className="categories" id="join">
+          <section className="categories" id="programmes">
             <div className="heading">
-              <small>FIND YOUR PLACE WITH US</small>
-              <h2>வேலன் குடும்பத்தில் <em>இணையுங்கள்</em></h2>
-              <p>
-                உங்களுக்கான பிரிவைத் தேர்ந்தெடுத்து விண்ணப்பத்தைப் பதிவு செய்யுங்கள்.
-              </p>
+              <small>DISCOVER • PARTICIPATE • EXPERIENCE</small>
+              <h2>VELAN <em>OTT</em></h2>
+              <p>உங்களுக்கான பிரிவைத் தேர்ந்தெடுத்து மேலும் அறியவும் அல்லது பங்கேற்பதற்குப் பதிவு செய்யவும்.</p>
             </div>
-
             <div className="cards">
               {cats.map((c, i) => (
-                <button
-                  className="card"
-                  key={c.id}
-                  onClick={() => {
-                    C(c);
-                    P("subs");
-                  }}
-                >
+                <button className="card" key={c.id} onClick={() => { C(c); P("subs"); }}>
                   <small className="num">0{i + 1}</small>
-                  <span className="ico">
-                    <c.icon size={24} />
-                  </span>
                   <b>{c.ta}</b>
                   <label>{c.en}</label>
                   <p>{c.desc}</p>
-                  <strong>
-                    EXPLORE <ArrowRight size={14} />
-                  </strong>
+                  <strong>EXPLORE <ArrowRight size={14} /></strong>
                 </button>
               ))}
             </div>
@@ -297,17 +206,10 @@ export default function App() {
 
           <section className="journey">
             <div>
-              <small>YOUR JOURNEY STARTS HERE</small>
-              <h2>
-                ஒரு விண்ணப்பம்.
-                <em>புதிய வாய்ப்புகள்.</em>
-              </h2>
+              <small>YOUR PLACE ON VELAN OTT</small>
+              <h2>பார்வையாளராக மட்டும் அல்ல.<br /><em>படைப்பின் ஒரு பகுதியாகுங்கள்.</em></h2>
             </div>
-            <p>
-              01 — பிரிவைத் தேர்வு செய்யுங்கள்<br />
-              02 — விவரங்களைப் பதிவு செய்யுங்கள்<br />
-              03 — விண்ணப்ப எண்ணைப் பெறுங்கள்
-            </p>
+            <p>01 — உங்களுக்கான பிரிவைத் தேர்வு செய்யுங்கள்<br />02 — விவரங்களைப் பதிவு செய்யுங்கள்<br />03 — வேலன் OTT குழுவுடன் இணையுங்கள்</p>
           </section>
         </>
       )}
@@ -319,7 +221,7 @@ export default function App() {
           </button>
 
           <small className="eyebrow">
-            VELAN FAMILY • {cat.en}
+            VELAN OTT • {cat.en}
           </small>
 
           <h1>
@@ -392,22 +294,18 @@ export default function App() {
 
       <footer>
         <div>
-          <b>VELAN <em>TV</em></b>
-          <p>
-            உங்கள் திறமைக்கு ஒரு மேடை.<br />
-            உங்கள் கனவுகளுக்கு ஒரு குடும்பம்.
-          </p>
+          <b>VELAN <em>OTT</em></b>
+          <p>டிஜிட்டலைத் தாண்டி இனி உங்களுக்காக OTT சேவைகள்!<br />பிரத்யேக ஆன்மீகக் கண்டென்டுகள் மற்றும் சிறப்பு நிகழ்ச்சிகள்.</p>
         </div>
         <div>
           <b>CONTACT</b>
           <a href="tel:9345746068">+91 93457 46068</a>
-          <a href="https://wa.me/918807400167">
-            WhatsApp: +91 88074 00167
-          </a>
+          <a href="https://wa.me/918807400167">WhatsApp: +91 88074 00167</a>
         </div>
         <div>
-          <b>WEBSITE</b>
-          <a href="https://www.velantv.online">www.velantv.online</a>
+          <b>VELAN OTT</b>
+          <a href="https://www.velantv.online">வேலன் TV</a>
+          <a href="#programmes">நிகழ்ச்சிகளைப் பார்க்க / Explore Programmes</a>
         </div>
       </footer>
 
@@ -445,7 +343,7 @@ function ApplicationForm({
   const [loading, L] = useState(false);
 
   const acting = cat.id === "acting";
-  const needsResume = ["careers", "anchors", "freelancers"].includes(cat.id);
+  const needsResume = ["careers", "anchors"].includes(cat.id);
   const photoMin = 1;
 
   const field = (label, key, required = true, type = "text") => (
@@ -595,7 +493,7 @@ function ApplicationForm({
       </button>
 
       <small className="eyebrow">
-        VELAN FAMILY • APPLICATION FORM
+        VELAN OTT • APPLICATION FORM
       </small>
 
       <h1>
@@ -628,7 +526,7 @@ function ApplicationForm({
           </>
         )}
 
-        {cat.id === "spirituality" && (
+        {["pesum_deivangal", "spiritual_programs"].includes(cat.id) && (
           <>
             <h3>02 — நிகழ்ச்சி விவரங்கள் / Programme Details</h3>
             <div className="fields">
@@ -638,13 +536,13 @@ function ApplicationForm({
           </>
         )}
 
-        {cat.id === "advertisement" && (
+        {cat.id === "ott_exclusive" && (
           <>
-            <h3>02 — விளம்பரத் தேவைகள் / Advertising Requirements</h3>
+            <h3>02 — நிகழ்ச்சி முன்மொழிவு / Programme Proposal</h3>
             <div className="fields">
-              {field("நிறுவனம் / பிராண்ட் / Business or Brand", "purpose")}
-              {field("இலக்கு நகரம் / Target City", "target")}
-              {field("மாதாந்திர பட்ஜெட் / Monthly Budget", "budget")}
+              {field("நிகழ்ச்சி / உள்ளடக்கத் தலைப்பு / Programme or Content Title", "purpose")}
+              {field("நிகழ்ச்சியின் சுருக்கம் / Programme Summary", "target")}
+              {field("உங்கள் பங்கு / Proposed Contribution", "budget")}
             </div>
           </>
         )}
@@ -679,7 +577,7 @@ function ApplicationForm({
         <label className="consent">
           <input type="checkbox" required />
           எனது தகவல்களை விண்ணப்பப் பரிசீலனைக்காக வேலன் டிவி பயன்படுத்த ஒப்புக்கொள்கிறேன்.
-          / I consent to VELAN TV processing my application.
+          / I consent to VELAN OTT processing my application.
         </label>
 
         {error && <p className="error">{error}</p>}
